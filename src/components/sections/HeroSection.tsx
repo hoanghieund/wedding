@@ -59,19 +59,15 @@ export default function HeroSection() {
         </div>
 
         <div
-          role="img"
-          aria-label="Ảnh cưới thật sẽ được thay sau"
+          aria-hidden="true"
           className="order-1 grid min-h-[160px] place-items-center bg-[var(--photo-slot)] px-6 py-2 text-[var(--muted)] sm:min-h-[210px] md:order-2 md:min-h-[600px] md:p-10"
         >
           <p className="inline-flex w-full max-w-xs items-center gap-4">
             <span aria-hidden="true" className="h-px flex-1 bg-[var(--muted)]/50" />
-            <span className="font-display-serif text-4xl leading-none tracking-[-0.04em] text-[var(--ink)]">
+            <span className="font-display-serif text-6xl leading-none tracking-[-0.04em] text-[var(--ink)] sm:text-7xl md:text-8xl">
               {EVENT_DATA.couple.initials}
             </span>
             <span aria-hidden="true" className="h-px flex-1 bg-[var(--muted)]/50" />
-          </p>
-          <p className="border border-[var(--muted)]/50 px-5 py-3 text-center text-xs font-semibold tracking-[0.12em] text-[var(--ink)]">
-            ẢNH CƯỚI THẬT SẼ ĐƯỢC THAY SAU
           </p>
         </div>
       </div>

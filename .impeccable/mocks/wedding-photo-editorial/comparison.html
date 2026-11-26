@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ba hướng thiệp cưới — Hoàng Hiếu &amp; Kim Liên</title>
+    <style>
+      :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: auto; }
+      body { margin: 0; background: #eae7e0; color: #24231f; }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+      .board-intro { padding: 24px clamp(18px, 4vw, 64px) 20px; border-bottom: 1px solid #c9c5bb; }
+      .board-topline, .option-topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .board-kicker, .eyebrow, .section-index, .option-kicker { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+      .board-intro h1 { margin: 12px 0 6px; font: 500 clamp(28px, 4vw, 54px)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+      .board-intro p { max-width: 760px; margin: 10px 0 0; color: #59564f; font-size: 13px; line-height: 1.55; }
+      .board-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .board-nav a, .back-link { padding: 8px 11px; border: 1px solid #bcb8ae; border-radius: 999px; font-size: 11px; text-decoration: none; }
+      .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; align-items: start; }
+      .design-option { min-width: 0; overflow: hidden; border: 1px solid #d1cdc3; border-radius: 4px; background: #f8f6f1; container-type: inline-size; }
+      .option-topline { padding: 10px 12px; background: #f8f6f1; border-bottom: 1px solid #d7d3ca; }
+      .option-kicker { color: #66625b; font-size: 9px; }
+      .option-topline a { font-size: 10px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .site { overflow: hidden; background: var(--paper); color: var(--ink); }
+      .site * { min-width: 0; }
+      .site-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+      .monogram { font: 600 12px/1 Arial, sans-serif; letter-spacing: .12em; }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 12px; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+      .site-nav a { text-decoration: none; }
+      .hero { display: grid; grid-template-columns: 1fr; }
+      .photo-slot { display: grid; place-items: center; min-height: 220px; padding: 22px; background: var(--photo); color: #55534d; text-align: center; }
+      .photo-slot span { max-width: 180px; border: 1px solid currentColor; padding: 11px 13px; font-size: 10px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+      .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 4cqw, 48px); }
+      .eyebrow { color: var(--accent); font-size: 9px; }
+      .names { margin: 12px 0 14px; font: 500 clamp(28px, 8cqw, 56px)/.94 Georgia, "Times New Roman", serif; letter-spacing: -.05em; }
+      .names span { display: block; }
+      .names .amp { padding: 3px 0; color: var(--accent); font: italic 400 .62em/1 Georgia, serif; }
+      .invitation-copy { max-width: 34ch; margin: 0; color: var(--muted); font: 14px/1.55 Georgia, serif; }
+      .hero-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 14px; margin-top: 20px; }
+      .event-date { font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+      .countdown { color: var(--muted); font-size: 10px; }
+      .primary-link { display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 40px; margin-top: 19px; padding: 0 16px; background: var(--ink); color: var(--paper); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+      .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+      .fact { padding: 13px 15px; border-right: 1px solid var(--rule); }
+      .fact:nth-child(even) { border-right: 0; }
+      .fact strong, .fact span { display: block; }
+      .fact span { color: var(--muted); font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
+      .fact strong { margin-top: 5px; font: 600 13px/1.35 Georgia, serif; }
+      .content-section { padding: 24px 18px; border-bottom: 1px solid var(--rule); }
+      .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+      .section-head h3 { margin: 0; font: 500 24px/1 Georgia, serif; letter-spacing: -.03em; }
+      .section-index { color: var(--accent); font-size: 9px; }
+      .timeline { display: grid; gap: 0; }
+      .time-row { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
+      .time-row time { color: var(--accent); font-size: 10px; font-weight: 700; white-space: nowrap; }
+      .time-row h4 { margin: 0 0 4px; font-size: 12px; }
+      .time-row p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+      .venue-grid { display: grid; gap: 12px; }
+      .venue { padding: 14px; border: 1px solid var(--rule); }
+      .venue h4 { margin: 5px 0 7px; font: 500 19px/1 Georgia, serif; }
+      .venue p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+      .venue .venue-time { color: var(--ink); font-weight: 700; }
+      .map-link { display: inline-block; margin-top: 11px; color: var(--accent); font-size: 10px; font-weight: 700; text-underline-offset: 3px; }
+      .story-line { max-width: 50ch; margin: 0; font: 18px/1.45 Georgia, serif; }
+      .details-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .detail-tag { padding: 7px 9px; border: 1px solid var(--rule); color: var(--muted); font-size: 9px; }
+      .rsvp { display: grid; gap: 12px; padding: 22px 18px; background: var(--accent); color: #fffdf8; }
+      .rsvp h3 { margin: 0; font: 500 25px/1 Georgia, serif; }
+      .rsvp p { margin: 0; font-size: 11px; line-height: 1.5; }
+      .rsvp .primary-link { margin: 0; background: #fffdf8; color: var(--ink); }
+      .site-footer { display: flex; justify-content: space-between; gap: 10px; padding: 12px 18px; color: var(--muted); font-size: 9px; }
+
+      /* Option A — open photo spread, warm paper and clay ink. */
+      .option-a { --paper: #f5f0e7; --ink: #28241f; --muted: #686056; --accent: #8c4438; --photo: #ddd6c9; --rule: #d8cfc1; }
+      .option-a .a-hero { grid-template-areas: "photo" "copy"; }
+      .option-a .a-hero .photo-slot { grid-area: photo; min-height: 300px; }
+      .option-a .a-hero .hero-copy { grid-area: copy; }
+      .option-a .a-hero .names { font-size: clamp(34px, 9cqw, 72px); }
+      .option-a .a-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .option-a .a-venues { grid-template-columns: 1fr; }
+      @container (min-width: 700px) {
+        .option-a .a-hero { grid-template-columns: 1.08fr .92fr; grid-template-areas: "photo copy"; min-height: 530px; }
+        .option-a .a-hero .photo-slot { min-height: 530px; }
+        .option-a .a-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .option-a .a-venues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      /* Option B — ordered ceremony folio, chalk paper and quiet green. */
+      .option-b { --paper: #f7f8f3; --ink: #26352e; --muted: #58645d; --accent: #65744f; --photo: #d9ded5; --rule: #d3d9d1; }
+      .option-b .b-cover { display: grid; grid-template-areas: "photo" "copy"; }
+      .option-b .b-cover .photo-slot { grid-area: photo; min-height: 250px; }
+      .option-b .b-cover .hero-copy { grid-area: copy; }
+      .option-b .b-cover .names { font-family: "Palatino Linotype", Palatino, Georgia, serif; }
+      .option-b .b-number { align-self: start; margin: 0 0 12px; color: var(--accent); font: 500 56px/.8 Georgia, serif; letter-spacing: -.07em; }
+      .option-b .b-program { display: grid; gap: 14px; }
+      .option-b .b-program .time-row { grid-template-columns: 68px 1fr; }
+      @container (min-width: 700px) {
+        .option-b .b-cover { grid-template-columns: 1fr 1fr; grid-template-areas: "copy photo"; min-height: 530px; }
+        .option-b .b-cover .photo-slot { min-height: 530px; }
+        .option-b .b-cover .hero-copy { padding: 42px; }
+        .option-b .b-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .option-b .b-venues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .option-b .b-program { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+      }
+
+      /* Option C — route-first folio, stone, charcoal, and muted plum. */
+      .option-c { --paper: #eee9e3; --ink: #282528; --muted: #625c61; --accent: #714650; --photo: #d4cdc9; --rule: #d3c9c6; }
+      .option-c .c-headline { display: grid; grid-template-columns: 1fr; }
+      .option-c .c-headline .photo-slot { min-height: 220px; }
+      .option-c .route-index { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 12px 18px; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 9px; text-transform: uppercase; }
+      .option-c .route-index a { text-decoration: none; }
+      .option-c .c-timeline .time-row { grid-template-columns: 72px 1fr; }
+      .option-c .c-venues .venue { border: 0; border-top: 1px solid var(--rule); padding-inline: 0; }
+      .option-c .route-stem { display: grid; grid-template-columns: 12px 1fr; gap: 10px; }
+      .option-c .route-stem::before { content: ""; width: 1px; margin: 5px auto; background: var(--accent); }
+      @container (min-width: 700px) {
+        .option-c .c-headline { grid-template-columns: .78fr 1.22fr; min-height: 530px; }
+        .option-c .c-headline .photo-slot { min-height: 530px; }
+        .option-c .c-headline .hero-copy { grid-column: 2; grid-row: 1; }
+        .option-c .c-headline .photo-slot { grid-column: 1; grid-row: 1; }
+        .option-c .c-content { display: grid; grid-template-columns: 1.12fr .88fr; }
+        .option-c .c-content > .content-section:first-child { border-right: 1px solid var(--rule); }
+        .option-c .c-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .option-c .c-venues { gap: 0; }
+      }
+
+      .full-view { display: none; }
+      body:has(.design-option:target, .design-option :target) .board-intro { display: none; }
+      body:has(.design-option:target, .design-option :target) .comparison { display: block; padding: 0; }
+      body:has(.design-option:target, .design-option :target) .design-option { display: none; max-width: 1440px; margin: 0 auto; border: 0; border-radius: 0; }
+      body:has(.design-option:target, .design-option :target) .design-option:is(:target, :has(:target)) { display: block; }
+      body:has(.design-option:target, .design-option :target) .option-topline { min-height: 42px; }
+      body:has(.design-option:target, .design-option :target) .full-view { display: inline; }
+      body:has(.design-option:target, .design-option :target) .site-header { padding-inline: clamp(20px, 5vw, 72px); }
+      body:has(.design-option:target, .design-option :target) .content-section { padding: clamp(22px, 4vw, 56px) clamp(20px, 5vw, 72px); }
+      body:has(.design-option:target, .design-option :target) .rsvp { padding: 28px clamp(20px, 5vw, 72px); }
+      @container (min-width: 700px) {
+        .site-nav { gap: 20px; font-size: 10px; }
+        .content-section { padding: 28px; }
+        .time-row { grid-template-columns: 100px 1fr; gap: 18px; }
+        .venue-grid { grid-template-columns: 1fr; }
+        .section-head h3 { font-size: 30px; }
+        .rsvp { grid-template-columns: 1fr auto; align-items: center; }
+      }
+      @media (max-width: 760px) {
+        .comparison { grid-template-columns: 1fr; padding: 10px; gap: 12px; }
+        .board-intro { padding: 18px 16px; }
+        .site-nav { gap: 8px; }
+        .site-header { padding: 13px 15px; }
+        .option-topline { padding-inline: 10px; }
+        .photo-slot { min-height: 230px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header class="board-intro">
+      <div class="board-topline">
+        <span class="board-kicker">Vòng mockup · Photo-led editorial</span>
+        <span class="board-kicker">01 / 03</span>
+      </div>
+      <h1>Hoàng Hiếu &amp; Kim Liên</h1>
+      <p>Ba bố cục cho cùng một thiệp mời. Ô ảnh chỉ là vị trí chờ ảnh cưới thật; màu được chọn độc lập, không lấy từ ảnh mẫu hiện tại. Mở từng phương án để xem toàn màn hình.</p>
+      <nav class="board-nav" aria-label="Chọn phương án xem riêng">
+        <a href="#option-a">01 · Editorial spread</a>
+        <a href="#option-b">02 · Program folio</a>
+        <a href="#option-c">03 · Route folio</a>
+      </nav>
+    </header>
+
+    <main class="comparison" aria-label="Ba mockup thiệp cưới">
+      <article class="design-option option-a" id="option-a">
+        <div class="option-topline"><span class="option-kicker">01 · The editorial spread</span><a href="#option-a">Mở riêng ↗</a><a class="full-view" href="#top">← So sánh cả ba</a></div>
+        <div class="site">
+          <header class="site-header"><span class="monogram">H&amp;K</span><nav class="site-nav" aria-label="Mục thiệp"><a href="#option-a-schedule">Lịch</a><a href="#option-a-venues">Địa điểm</a><a href="#option-a-rsvp">RSVP</a></nav></header>
+          <section class="hero a-hero">
+            <div class="photo-slot" role="img" aria-label="Vị trí chờ ảnh cưới thật"><span>Ảnh cưới thật<br>thay sau</span></div>
+            <div class="hero-copy"><span class="eyebrow">Trân trọng kính mời</span><h2 class="names"><span>Hoàng Hiếu</span><span class="amp">&amp;</span><span>Kim Liên</span></h2><p class="invitation-copy">Gia đình chúng tôi trân trọng kính mời quý vị đến chung vui trong ngày trọng đại.</p><div class="hero-meta"><time class="event-date" datetime="2026-12-06">06.12.2026 · Ninh Bình</time><span class="countdown">11 ngày đến ngày vui*</span></div><a class="primary-link" href="#option-a-rsvp">Xác nhận tham dự</a></div>
+          </section>
+          <div class="facts a-facts"><div class="fact"><span>Ngày cử hành</span><strong>06 tháng 12, 2026</strong></div><div class="fact"><span>Buổi sáng</span><strong>07:00 — 13:30</strong></div><div class="fact"><span>Hạn xác nhận</span><strong>05.12.2026</strong></div><div class="fact"><span>Trang phục</span><strong>Áo dài được hoan nghênh</strong></div></div>
+          <section class="content-section" id="option-a-schedule"><div class="section-head"><h3>Lịch trình ngày vui</h3><span class="section-index">01 — 04</span></div><div class="timeline"><div class="time-row"><time>07:00–08:30</time><div><h4>Lễ Vu Quy · nhà gái</h4><p>Đội 3 Vân Cát, Xã Vụ Bản, Tỉnh Ninh Bình</p></div></div><div class="time-row"><time>08:30–09:00</time><div><h4>Rước dâu về nhà trai</h4><p>Đoàn rước dâu khởi hành từ nhà gái.</p></div></div><div class="time-row"><time>09:00–10:00</time><div><h4>Lễ Thành Hôn · nhà trai</h4><p>An Lạc, Xã Vụ Bản, Tỉnh Ninh Bình</p></div></div><div class="time-row"><time>11:00–13:30</time><div><h4>Tiệc mừng</h4><p>Chung vui cùng gia đình hai họ.</p></div></div></div></section>
+          <section class="content-section" id="option-a-venues"><div class="section-head"><h3>Nơi đón tiếp</h3><span class="section-index">Hai tư gia</span></div><div class="venue-grid a-venues"><article class="venue"><span class="eyebrow">07:00 — 08:30 · Lễ Vu Quy</span><h4>Tư gia nhà gái</h4><p>Đội 3 Vân Cát, Xã Vụ Bản<br>Tỉnh Ninh Bình</p><a class="map-link" href="https://www.google.com/maps/place/20%C2%B021'49.8%22N+106%C2%B005'00.1%22E/@20.363823,106.0827183,19z" target="_blank" rel="noreferrer">Mở chỉ đường ↗</a></article><article class="venue"><span class="eyebrow">09:00 — 13:30 · Lễ Thành Hôn</span><h4>Tư gia nhà trai</h4><p>An Lạc, Xã Vụ Bản<br>Tỉnh Ninh Bình</p><a class="map-link" href="https://www.google.com/maps/place/20%C2%B019'29.3%22N+106%C2%B005'17.4%22E/@20.324818,106.0855931,17z" target="_blank" rel="noreferrer">Mở chỉ đường ↗</a></article></div></section>
+          <section class="content-section"><span class="section-index">Hành trình nên duyên</span><p class="story-line">“Sau 4 năm yêu nhau, trong đó có 3 năm cách xa, chúng mình hiểu rằng người phù hợp là người dù xa đến đâu vẫn khiến mình muốn trở về.”</p><div class="details-row"><span class="detail-tag">Khoảnh khắc</span><span class="detail-tag">Thông tin hữu ích</span><span class="detail-tag">Câu hỏi thường gặp</span></div></section>
+          <section class="rsvp" id="option-a-rsvp"><div><span class="eyebrow" style="color:#fffdf8">Hạn xác nhận · 05.12.2026</span><h3>Xác nhận tham dự</h3><p>Gia đình rất hân hạnh được đón tiếp quý vị.</p></div><a class="primary-link" href="#top">Mở biểu mẫu RSVP</a></section>
+          <footer class="site-footer"><span>Hoàng Hiếu &amp; Kim Liên</span><a href="#top">Lên đầu trang ↑</a></footer>
+        </div>
+      </article>
+
+      <article class="design-option option-b" id="option-b">
+        <div class="option-topline"><span class="option-kicker">02 · The ceremony folio</span><a href="#option-b">Mở riêng ↗</a><a class="full-view" href="#top">← So sánh cả ba</a></div>
+        <div class="site">
+          <header class="site-header"><span class="monogram">THIỆP MỜI · H&amp;K</span><nav class="site-nav" aria-label="Mục thiệp"><a href="#option-b-schedule">Chương trình</a><a href="#option-b-venues">Địa điểm</a><a href="#option-b-rsvp">Phản hồi</a></nav></header>
+          <section class="hero b-cover"><div class="hero-copy"><span class="eyebrow">Trân trọng kính mời</span><p class="b-number">06<br><small style="font:700 10px/1 Arial,sans-serif;letter-spacing:.16em">THÁNG 12 · 2026</small></p><h2 class="names"><span>Hoàng Hiếu</span><span class="amp">&amp;</span><span>Kim Liên</span></h2><p class="invitation-copy">Ninh Bình · Ngày vui của hai gia đình</p><a class="primary-link" href="#option-b-rsvp">Xác nhận tham dự</a></div><div class="photo-slot" role="img" aria-label="Vị trí chờ ảnh cưới thật"><span>Ảnh cưới thật<br>thay sau</span></div></section>
+          <div class="facts b-facts"><div class="fact"><span>Thời gian</span><strong>07:00 — 13:30</strong></div><div class="fact"><span>Ngày vui</span><strong>06.12.2026</strong></div><div class="fact"><span>Phản hồi trước</span><strong>05.12.2026</strong></div><div class="fact"><span>Trang phục</span><strong>Lịch sự · áo dài hoan nghênh</strong></div></div>
+          <section class="content-section" id="option-b-schedule"><div class="section-head"><h3>Chương trình buổi lễ</h3><span class="section-index">Ninh Bình · 06.12</span></div><div class="timeline b-program"><div><div class="time-row"><time>07:00–08:30</time><div><h4>Lễ Vu Quy</h4><p>Tư gia nhà gái · Vân Cát</p></div></div><div class="time-row"><time>08:30–09:00</time><div><h4>Rước dâu</h4><p>Khởi hành về nhà trai</p></div></div></div><div><div class="time-row"><time>09:00–10:00</time><div><h4>Lễ Thành Hôn</h4><p>Tư gia nhà trai · An Lạc</p></div></div><div class="time-row"><time>11:00–13:30</time><div><h4>Tiệc mừng</h4><p>Chung vui cùng hai gia đình</p></div></div></div></div></section>
+          <section class="content-section" id="option-b-venues"><div class="section-head"><h3>Hai địa điểm</h3><span class="section-index">Vụ Bản · Ninh Bình</span></div><div class="venue-grid b-venues"><article class="venue"><span class="eyebrow">01 · Buổi sáng</span><h4>Tư gia nhà gái</h4><p>Đội 3 Vân Cát, Xã Vụ Bản<br>Tỉnh Ninh Bình</p><a class="map-link" href="https://www.google.com/maps/place/20%C2%B021'49.8%22N+106%C2%B005'00.1%22E/@20.363823,106.0827183,19z" target="_blank" rel="noreferrer">Mở Google Maps ↗</a></article><article class="venue"><span class="eyebrow">02 · Tiếp đón</span><h4>Tư gia nhà trai</h4><p>An Lạc, Xã Vụ Bản<br>Tỉnh Ninh Bình</p><a class="map-link" href="https://www.google.com/maps/place/20%C2%B019'29.3%22N+106%C2%B005'17.4%22E/@20.324818,106.0855931,17z" target="_blank" rel="noreferrer">Mở Google Maps ↗</a></article></div></section>
+          <section class="content-section"><span class="section-index">Lời mời</span><p class="story-line">“Gia đình chúng tôi trân trọng kính mời quý vị đến chung vui trong ngày trọng đại.”</p><div class="details-row"><span class="detail-tag">Hành trình nên duyên</span><span class="detail-tag">Khoảnh khắc</span><span class="detail-tag">Câu hỏi thường gặp</span></div></section>
+          <section class="rsvp" id="option-b-rsvp"><div><span class="eyebrow" style="color:#fffdf8">Hạn phản hồi · 05.12.2026</span><h3>Quý vị sẽ tham dự?</h3><p>Vui lòng gửi xác nhận để gia đình chuẩn bị chu đáo.</p></div><a class="primary-link" href="#top">Xác nhận tham dự</a></section>
+          <footer class="site-footer"><span>Hoàng Hiếu &amp; Kim Liên</span><a href="#top">Lên đầu trang ↑</a></footer>
+        </div>
+      </article>
+
+      <article class="design-option option-c" id="option-c">
+        <div class="option-topline"><span class="option-kicker">03 · The route folio</span><a href="#option-c">Mở riêng ↗</a><a class="full-view" href="#top">← So sánh cả ba</a></div>
+        <div class="site">
+          <header class="site-header"><span class="monogram">H&amp;K / NINH BÌNH</span><nav class="site-nav" aria-label="Mục thiệp"><a href="#option-c-schedule">Lịch trình</a><a href="#option-c-venues">Chỉ đường</a><a href="#option-c-rsvp">RSVP</a></nav></header>
+          <section class="hero c-headline"><div class="photo-slot" role="img" aria-label="Vị trí chờ ảnh cưới thật"><span>Ảnh cưới thật<br>thay sau</span></div><div class="hero-copy"><span class="eyebrow">Một ngày · Hai tư gia</span><h2 class="names"><span>Hoàng Hiếu</span><span class="amp">&amp;</span><span>Kim Liên</span></h2><p class="invitation-copy">Trân trọng kính mời quý vị đến chung vui trong ngày trọng đại.</p><div class="hero-meta"><time class="event-date" datetime="2026-12-06">06.12.2026</time><span class="countdown">Ninh Bình · 11 ngày*</span></div><a class="primary-link" href="#option-c-rsvp">Xác nhận tham dự</a></div></section>
+          <nav class="route-index" aria-label="Đi nhanh đến thông tin"><a href="#option-c-schedule">01 · Thời gian</a><a href="#option-c-venues">02 · Địa điểm</a><a href="#option-c-rsvp">03 · Phản hồi</a></nav>
+          <div class="c-content"><section class="content-section c-timeline" id="option-c-schedule"><div class="section-head"><h3>Ngày vui theo thứ tự</h3><span class="section-index">06.12.2026</span></div><div class="route-stem"><div class="timeline"><div class="time-row"><time>07:00–08:30</time><div><h4>Lễ Vu Quy</h4><p>Nhà gái · Vân Cát</p></div></div><div class="time-row"><time>08:30–09:00</time><div><h4>Rước dâu</h4><p>Di chuyển về tư gia nhà trai</p></div></div><div class="time-row"><time>09:00–10:00</time><div><h4>Lễ Thành Hôn</h4><p>Nhà trai · An Lạc</p></div></div><div class="time-row"><time>11:00–13:30</time><div><h4>Tiệc mừng</h4><p>Chung vui cùng gia đình hai họ</p></div></div></div></div></section>
+          <section class="content-section c-venues" id="option-c-venues"><div class="section-head"><h3>Chỉ đường</h3><span class="section-index">Hai điểm đón tiếp</span></div><div class="venue-grid"><article class="venue"><span class="eyebrow">Điểm 01 · 07:00–08:30</span><h4>Tư gia nhà gái</h4><p>Đội 3 Vân Cát, Xã Vụ Bản<br>Tỉnh Ninh Bình</p><a class="map-link" href="https://www.google.com/maps/place/20%C2%B021'49.8%22N+106%C2%B005'00.1%22E/@20.363823,106.0827183,19z" target="_blank" rel="noreferrer">Mở chỉ đường ↗</a></article><article class="venue"><span class="eyebrow">Điểm 02 · 09:00–13:30</span><h4>Tư gia nhà trai</h4><p>An Lạc, Xã Vụ Bản<br>Tỉnh Ninh Bình</p><a class="map-link" href="https://www.google.com/maps/place/20%C2%B019'29.3%22N+106%C2%B005'17.4%22E/@20.324818,106.0855931,17z" target="_blank" rel="noreferrer">Mở chỉ đường ↗</a></article></div><div class="details-row"><span class="detail-tag">Có bãi đậu xe tại nhà trai</span><span class="detail-tag">Đến sớm 20–30 phút</span></div></section></div>
+          <section class="facts c-facts"><div class="fact"><span>Ngày</span><strong>06.12.2026</strong></div><div class="fact"><span>Trang phục</span><strong>Áo dài được hoan nghênh</strong></div><div class="fact"><span>RSVP trước</span><strong>05.12.2026</strong></div><div class="fact"><span>Địa điểm</span><strong>Vụ Bản · Ninh Bình</strong></div></section>
+          <section class="content-section"><span class="section-index">Hành trình nên duyên</span><p class="story-line">Từ những năm tháng yêu xa đến ngày được về chung một nhà.</p><div class="details-row"><span class="detail-tag">Câu chuyện</span><span class="detail-tag">Thư viện ảnh</span><span class="detail-tag">Câu hỏi thường gặp</span></div></section>
+          <section class="rsvp" id="option-c-rsvp"><div><span class="eyebrow" style="color:#fffdf8">Phản hồi trước · 05.12.2026</span><h3>Cho gia đình biết nhé</h3><p>Sự hiện diện của quý vị là niềm vui lớn nhất.</p></div><a class="primary-link" href="#top">Mở biểu mẫu RSVP</a></section>
+          <footer class="site-footer"><span>Hoàng Hiếu &amp; Kim Liên</span><a href="#top">Lên đầu trang ↑</a></footer>
+        </div>
+      </article>
+    </main>
+    <footer class="board-intro" style="border-top:1px solid #c9c5bb;border-bottom:0;padding-top:12px;padding-bottom:14px">
+      <p style="margin:0;font-size:10px">* Countdown là số tĩnh của mockup tại 25.11.2026; bản thật giữ CountdownTimer hiện có. RSVP trong mockup chỉ minh họa vị trí/nhãn, không gửi dữ liệu.</p>
+    </footer>
+  </body>
+</html>

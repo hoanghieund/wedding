@@ -73,7 +73,7 @@ export function QuickFactsBand() {
                   href={venue.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring-accent mt-1 inline-flex min-h-11 items-center text-sm font-medium text-[var(--accent)] underline underline-offset-4"
+                  className="focus-ring-accent mt-1 inline-flex min-h-11 items-center text-sm font-medium text-[var(--accent-soft)] underline underline-offset-4"
                 >
                   Chỉ đường
                 </a>

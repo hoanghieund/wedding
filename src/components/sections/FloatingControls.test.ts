@@ -2,15 +2,14 @@ import { describe, expect, it } from "vitest";
 import { shouldHideMobileRail } from "./FloatingControls";
 
 describe("FloatingControls mobile rail visibility", () => {
-  it("hides the rail while schedule or venue content is on screen", () => {
+  it("keeps a shortcut visible while schedule or venue content is on screen", () => {
     expect(
       shouldHideMobileRail({
         isHeroVisible: false,
         isRsvpVisible: false,
-        isLogisticsVisible: true,
         hasFocusedControl: false,
       }),
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it("hides the rail while RSVP content is on screen", () => {
@@ -18,7 +17,6 @@ describe("FloatingControls mobile rail visibility", () => {
       shouldHideMobileRail({
         isHeroVisible: false,
         isRsvpVisible: true,
-        isLogisticsVisible: false,
         hasFocusedControl: false,
       }),
     ).toBe(true);
@@ -29,7 +27,6 @@ describe("FloatingControls mobile rail visibility", () => {
       shouldHideMobileRail({
         isHeroVisible: true,
         isRsvpVisible: false,
-        isLogisticsVisible: false,
         hasFocusedControl: false,
       }),
     ).toBe(true);
@@ -40,7 +37,6 @@ describe("FloatingControls mobile rail visibility", () => {
       shouldHideMobileRail({
         isHeroVisible: false,
         isRsvpVisible: false,
-        isLogisticsVisible: false,
         hasFocusedControl: false,
       }),
     ).toBe(false);
@@ -51,7 +47,6 @@ describe("FloatingControls mobile rail visibility", () => {
       shouldHideMobileRail({
         isHeroVisible: false,
         isRsvpVisible: false,
-        isLogisticsVisible: true,
         hasFocusedControl: true,
       }),
     ).toBe(false);

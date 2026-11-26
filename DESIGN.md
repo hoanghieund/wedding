@@ -69,4 +69,4 @@ Văn bản thường đạt tương phản tối thiểu 4.5:1 trên nền paper
 
 - CTA chính: nền ink, chữ paper, góc vuông, vùng chạm tối thiểu 44px.
 - Liên kết chỉ đường mở Google Maps và có nhãn mô tả.
-- Ảnh hero hiện là placeholder phẳng, có nhãn nhìn thấy được và tên truy cập; không dùng ảnh cũ thay thế.
+- Hero dùng panel monogram trang trí, không ảnh; không dùng ảnh cũ thay thế khi chưa được duyệt.
