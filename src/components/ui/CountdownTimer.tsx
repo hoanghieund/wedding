@@ -34,13 +34,14 @@ const countdownItems = [
 ] as const;
 
 export default function CountdownTimer() {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft);
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
 
+    const timer = window.setInterval(
+      () => setTimeLeft(calculateTimeLeft()),
+      1000,
+    );
     return () => window.clearInterval(timer);
   }, []);
 
@@ -48,7 +49,11 @@ export default function CountdownTimer() {
     <div
       role="timer"
       tabIndex={0}
-      aria-label={`Còn ${timeLeft.days} ngày, ${timeLeft.hours} giờ, ${timeLeft.mins} phút và ${timeLeft.secs} giây`}
+      aria-label={
+        timeLeft
+          ? `Còn ${timeLeft.days} ngày, ${timeLeft.hours} giờ, ${timeLeft.mins} phút và ${timeLeft.secs} giây`
+          : "Đang cập nhật thời gian đến ngày cưới"
+      }
       className="grid w-full grid-cols-4 divide-x divide-[var(--border-soft)] focus-ring-accent"
     >
       {countdownItems.map((item) => (
@@ -57,11 +62,8 @@ export default function CountdownTimer() {
           aria-hidden="true"
           className="px-1.5 py-2 text-center sm:px-4"
         >
-          <div
-            suppressHydrationWarning
-            className="font-display-serif text-4xl leading-none tabular-nums text-[var(--accent)] sm:text-5xl"
-          >
-            {String(timeLeft[item.key]).padStart(2, "0")}
+          <div className="font-display-serif text-4xl leading-none tabular-nums text-[var(--accent)] sm:text-5xl">
+            {timeLeft ? String(timeLeft[item.key]).padStart(2, "0") : "—"}
           </div>
           <div className="mt-2 font-mono text-[0.6rem] tracking-[0.18em] text-[var(--accent-soft)] sm:text-xs">
             {item.label}
