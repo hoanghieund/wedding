@@ -5,19 +5,32 @@ import Image from "next/image";
 import { EVENT_DATA } from "@/lib/constants/event-data";
 import { WeddingIcon } from "@/components/ui/WeddingIcon";
 
+type GiftAccountType = "groom" | "bride";
+type GiftCopyResult = "copied" | "failed";
+type GiftCopyState = Partial<Record<GiftAccountType, GiftCopyResult>>;
+
+export function getGiftCopyResult(copyState: GiftCopyState, account: { type: GiftAccountType }) {
+  return copyState[account.type] ?? null;
+}
+
+export function updateGiftCopyState(
+  copyState: GiftCopyState,
+  account: { type: GiftAccountType },
+  result: GiftCopyResult,
+): GiftCopyState {
+  return { ...copyState, [account.type]: result };
+}
+
 export default function GiftSection() {
   const gifts = EVENT_DATA.gifts;
-  const [copyState, setCopyState] = useState<{
-    accountNumber: string;
-    result: "copied" | "failed";
-  } | null>(null);
+  const [copyState, setCopyState] = useState<GiftCopyState>({});
 
-  const copyAccountNumber = async (accountNumber: string) => {
+  const copyAccountNumber = async (account: (typeof EVENT_DATA.gifts)[number]) => {
     try {
-      await navigator.clipboard.writeText(accountNumber);
-      setCopyState({ accountNumber, result: "copied" });
+      await navigator.clipboard.writeText(account.accountNumber);
+      setCopyState((previous) => updateGiftCopyState(previous, account, "copied"));
     } catch {
-      setCopyState({ accountNumber, result: "failed" });
+      setCopyState((previous) => updateGiftCopyState(previous, account, "failed"));
     }
   };
 
@@ -39,8 +52,7 @@ export default function GiftSection() {
       <div className="grid gap-x-10 md:grid-cols-2">
         {gifts.map((account) => {
           const isGroom = account.type === "groom";
-          const copyResult =
-            copyState?.accountNumber === account.accountNumber ? copyState.result : null;
+          const copyResult = getGiftCopyResult(copyState, account);
 
           return (
             <article
@@ -70,7 +82,7 @@ export default function GiftSection() {
                   <p className="mt-1 text-sm text-[var(--muted)]">{account.name}</p>
                   <button
                     type="button"
-                    onClick={() => void copyAccountNumber(account.accountNumber)}
+                    onClick={() => void copyAccountNumber(account)}
                     aria-label={`Sao chép số tài khoản ${account.title}`}
                     className="focus-ring-accent mt-3 inline-flex min-h-11 items-center border-b border-[var(--accent)] text-sm font-semibold text-[var(--ink)]"
                   >
