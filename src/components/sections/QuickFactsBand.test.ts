@@ -18,4 +18,19 @@ describe("QuickFactsBand", () => {
       );
     }
   });
+  it("places time, date, and countdown before venue details", () => {
+    const html = renderToStaticMarkup(createElement(QuickFactsBand));
+    const firstScheduleTime = EVENT_DATA.schedule[0].time.slice(0, 5);
+    const lastScheduleTime = EVENT_DATA.schedule.at(-1)!.time.slice(-5);
+    const timeLabelIndex = html.indexOf("Thời gian");
+    const dateLabelIndex = html.indexOf(EVENT_DATA.copy.quickFacts.dateLabel);
+    const venueIndex = html.indexOf(EVENT_DATA.venues.bride.venueName);
+
+    expect(html).toContain(`${firstScheduleTime}–${lastScheduleTime}`);
+    expect(html).toContain('role="timer"');
+    expect(timeLabelIndex).toBeGreaterThanOrEqual(0);
+    expect(timeLabelIndex).toBeLessThan(dateLabelIndex);
+    expect(dateLabelIndex).toBeLessThan(venueIndex);
+  });
+
 });

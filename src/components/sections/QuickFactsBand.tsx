@@ -1,68 +1,86 @@
-"use client";
-
+import CountdownTimer from "@/components/ui/CountdownTimer";
 import { EVENT_DATA } from "@/lib/constants/event-data";
 import { formatDateTime } from "@/lib/formatters/date-format";
-import { useInView } from "@/hooks/useInView";
-import { WeddingIcon, type WeddingIconName } from "@/components/ui/WeddingIcon";
 
 export function QuickFactsBand() {
-  const { ref, isInView } = useInView(0.2);
-  const quickFacts = [
-    { icon: "calendar" as const, label: EVENT_DATA.copy.quickFacts.dateLabel, value: formatDateTime(EVENT_DATA.event.startTime) },
-    {
-      icon: "pin" as const,
-      label: EVENT_DATA.copy.quickFacts.venueLabel,
-      venues: [EVENT_DATA.venues.bride, EVENT_DATA.venues.groom],
-    },
-    { icon: "shirt" as const, label: EVENT_DATA.copy.quickFacts.dressCodeLabel, value: EVENT_DATA.details.dressCode },
-    { icon: "clock" as const, label: EVENT_DATA.copy.quickFacts.rsvpDeadlineLabel, value: formatDateTime(EVENT_DATA.rsvp.deadline) },
-  ];
+  const venues = [EVENT_DATA.venues.bride, EVENT_DATA.venues.groom];
+  const scheduleStart = EVENT_DATA.schedule[0].time.slice(0, 5);
+  const scheduleEnd = EVENT_DATA.schedule.at(-1)!.time.slice(-5);
 
   return (
     <section
-      ref={ref}
       aria-label={EVENT_DATA.copy.quickFacts.ariaLabel}
-      className="relative border-y border-[var(--border-soft)] bg-[var(--bg-elevated)]/60 py-16 sm:py-20"
+      className="border-y border-[var(--border-soft)] bg-[var(--bg-elevated)]"
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-deep)]/40 via-transparent to-[var(--bg-deep)]/40" />
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
-        {quickFacts.map((fact, index) => (
-          <div
-            key={fact.label}
-            className={`group section-shell hover-lift rounded-xl p-6 text-center ${fact.venues ? "lg:col-span-2" : ""} ${isInView ? `animate-fade-up stagger-${index + 1}` : 'reveal-hidden'}`}
-          >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--accent-soft)] shadow-[var(--glow-soft)] transition-all duration-300 group-hover:scale-110 group-hover:border-[var(--accent-soft)] mx-auto">
-              <WeddingIcon name={fact.icon as WeddingIconName} className="h-6 w-6" />
-            </div>
-            <p className="section-label text-[10px]">
-              {fact.label}
-            </p>
-            <div className="mt-2">
-              {fact.venues ? (
-                <ul className="space-y-3 text-base font-body-serif leading-6 text-[var(--text-primary)] lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
-                  {fact.venues.map((venue) => (
-                    <li key={venue.venueName} className="space-y-1">
-                      <p className="font-medium text-[var(--accent)]">{venue.venueName}</p>
-                      <p>{venue.addressLines.join(", ")}</p>
-                      <a
-                        href={venue.mapUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="focus-ring-accent inline-flex min-h-11 items-center text-sm text-[var(--accent)] underline underline-offset-4 transition hover:text-[var(--accent-soft)]"
-                      >
-                        Chỉ đường đến {venue.venueName}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="whitespace-pre-line text-base font-body-serif leading-7 text-[var(--text-primary)]">
-                  {fact.value}
-                </p>
-              )}
-            </div>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 px-5 sm:px-8 md:grid-cols-4 lg:px-12">
+        <article className="border-b border-r border-[var(--border-soft)] py-2 pr-4 md:py-6">
+          <p className="text-xs font-semibold tracking-wide text-[var(--muted)]">
+            Thời gian
+          </p>
+          <p className="mt-2 text-sm font-medium leading-6 text-[var(--ink)]">
+            {scheduleStart}–{scheduleEnd}
+          </p>
+        </article>
+
+        <article className="border-b border-[var(--border-soft)] py-2 md:border-r md:py-6">
+          <p className="text-xs font-semibold tracking-wide text-[var(--muted)]">
+            {EVENT_DATA.copy.quickFacts.dateLabel}
+          </p>
+          <p className="mt-2 text-sm font-medium leading-6 text-[var(--ink)]">
+            {formatDateTime(EVENT_DATA.event.startTime)}
+          </p>
+        </article>
+
+        <article className="border-b border-r border-[var(--border-soft)] py-2 pr-4 md:py-6">
+          <p className="text-xs font-semibold tracking-wide text-[var(--muted)]">
+            {EVENT_DATA.copy.quickFacts.rsvpDeadlineLabel}
+          </p>
+          <p className="mt-2 text-sm font-medium leading-6 text-[var(--ink)]">
+            {formatDateTime(EVENT_DATA.rsvp.deadline)}
+          </p>
+        </article>
+
+        <article className="border-b border-[var(--border-soft)] py-2 md:py-6">
+          <p className="text-xs font-semibold tracking-wide text-[var(--muted)]">
+            {EVENT_DATA.copy.quickFacts.dressCodeLabel}
+          </p>
+          <p className="mt-2 text-sm font-medium leading-6 text-[var(--ink)]">
+            {EVENT_DATA.details.dressCode}
+          </p>
+        </article>
+
+        <div className="col-span-2 flex flex-col gap-1 border-b border-[var(--border-soft)] py-2 md:col-span-4 md:py-3">
+          <p className="text-xs text-[var(--muted)]">
+            {EVENT_DATA.copy.hero.countdownLabel}
+          </p>
+          <div className="mx-auto w-full max-w-md">
+            <CountdownTimer />
           </div>
-        ))}
+        </div>
+
+        <article className="col-span-2 py-5 md:col-span-4 md:py-6">
+          <p className="text-xs font-semibold tracking-wide text-[var(--muted)]">
+            {EVENT_DATA.copy.quickFacts.venueLabel}
+          </p>
+          <ul className="mt-3 grid gap-4 sm:grid-cols-2">
+            {venues.map((venue) => (
+              <li key={venue.venueName} className="min-w-0">
+                <p className="font-medium text-[var(--ink)]">{venue.venueName}</p>
+                <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
+                  {venue.addressLines.join(", ")}
+                </p>
+                <a
+                  href={venue.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring-accent mt-1 inline-flex min-h-11 items-center text-sm font-medium text-[var(--accent)] underline underline-offset-4"
+                >
+                  Chỉ đường
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
       </div>
     </section>
   );

@@ -6,7 +6,7 @@ import { EVENT_DATA } from "@/lib/constants/event-data";
 import { WeddingIcon } from "@/components/ui/WeddingIcon";
 
 const controlClassName =
-  "focus-ring-accent flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface-strong)] text-[var(--accent)] backdrop-blur-md transition hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)] shadow-[var(--glow-soft)]";
+  "focus-ring-accent flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--border-soft)] bg-[var(--paper)] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--paper)]";
 
 export function shouldHideMobileRail({
   isHeroVisible,
@@ -154,7 +154,7 @@ export default function FloatingControls() {
         <nav
           id="floating-quick-links"
           aria-label="Lối tắt thông tin"
-          className={`absolute right-0 min-w-52 flex-col gap-1 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-strong)] p-2 shadow-[var(--glow-soft)] backdrop-blur-md ${
+          className={`absolute right-0 min-w-52 flex-col gap-1 border border-[var(--border-soft)] bg-[var(--paper)] p-2 ${
             isLogisticsVisible
               ? "top-full mt-3 lg:bottom-full lg:top-auto lg:mb-3 lg:mt-0"
               : "bottom-full mb-3"
@@ -162,14 +162,14 @@ export default function FloatingControls() {
         >
           <a
             href="#schedule"
-            className="focus-ring-accent flex min-h-11 items-center rounded-lg px-3 text-sm text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[var(--bg)]"
+            className="focus-ring-accent flex min-h-11 items-center px-3 text-sm text-[var(--ink)] transition hover:bg-[var(--bg-elevated)]"
             onClick={() => setIsQuickLinksOpen(false)}
           >
             Lịch trình
           </a>
           <a
             href="#venue"
-            className="focus-ring-accent flex min-h-11 items-center rounded-lg px-3 text-sm text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[var(--bg)]"
+            className="focus-ring-accent flex min-h-11 items-center px-3 text-sm text-[var(--ink)] transition hover:bg-[var(--bg-elevated)]"
             onClick={() => setIsQuickLinksOpen(false)}
           >
             Địa điểm &amp; chỉ đường

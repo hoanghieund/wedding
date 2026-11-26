@@ -37,7 +37,6 @@ export default function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-
     const timer = window.setInterval(
       () => setTimeLeft(calculateTimeLeft()),
       1000,
@@ -60,12 +59,12 @@ export default function CountdownTimer() {
         <div
           key={item.key}
           aria-hidden="true"
-          className="px-1.5 py-2 text-center sm:px-4"
+          className="px-1.5 py-1 text-center sm:px-4 sm:py-2"
         >
-          <div className="font-display-serif text-4xl leading-none tabular-nums text-[var(--accent)] sm:text-5xl">
+          <div className="font-display-serif text-xl leading-none tabular-nums text-[var(--accent)] sm:text-3xl">
             {timeLeft ? String(timeLeft[item.key]).padStart(2, "0") : "—"}
           </div>
-          <div className="mt-2 font-mono text-[0.6rem] tracking-[0.18em] text-[var(--accent-soft)] sm:text-xs">
+          <div className="mt-1 font-mono text-[0.6rem] tracking-[0.18em] text-[var(--accent-soft)] sm:mt-2 sm:text-xs">
             {item.label}
           </div>
         </div>

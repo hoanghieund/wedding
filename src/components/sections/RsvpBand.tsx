@@ -88,42 +88,36 @@ export function RsvpBand() {
       id="rsvp"
       aria-labelledby="rsvp-heading"
       ref={ref}
-      className="relative overflow-hidden border-t border-[var(--border-soft)] py-20 sm:py-24 lg:py-28"
+      className="relative border-t border-[var(--border-soft)] bg-[var(--bg-elevated)] py-16 sm:py-20 lg:py-24"
     >
-      {/* Decorative script watermark */}
-      <div aria-hidden="true" className="absolute left-1/2 top-0 -translate-x-1/2 pointer-events-none select-none text-[8rem] sm:text-[14rem] font-script text-[var(--accent)]/5 whitespace-nowrap z-0">
-        Xác Nhận
-      </div>
-
-      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8 lg:px-12">
         {/* Section heading */}
-        <div className={`space-y-4 text-center transition-all duration-700 ${
+        <div className={`space-y-4 transition-all duration-700 ${
           isInView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         }`}>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-soft)]">
+          <p className="text-sm font-medium text-[var(--accent)]">
             {EVENT_DATA.copy.sections.rsvpChapter}
           </p>
           <h2
             id="rsvp-heading"
-            className="chapter-title text-4xl sm:text-5xl"
+            className="chapter-title font-display-serif text-3xl sm:text-4xl"
           >
             {EVENT_DATA.copy.sections.rsvpTitle}
           </h2>
-          <div className="mx-auto h-px w-24 section-divider" />
-          <p className="copy-muted text-lg leading-8 max-w-lg mx-auto">{EVENT_DATA.copy.sections.rsvpDescription}</p>
+          <p className="copy-muted max-w-lg text-sm leading-6 sm:text-base sm:leading-7">{EVENT_DATA.copy.sections.rsvpDescription}</p>
         </div>
 
         {/* Form card */}
-        <div className={`mt-10 rounded-[2rem] border border-[var(--border-soft)] bg-[var(--surface)] p-8 shadow-[var(--glow-soft)] sm:p-10 transition-all duration-700 delay-200 ${
+        <div className={`mt-8 border border-[var(--border-soft)] bg-[var(--paper)] p-5 transition-all duration-700 delay-200 sm:p-8 ${
           isInView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         }`}>
           {submitted ? (
             /* ——— Success state ——— */
             <div role="status" className="text-center py-8">
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[var(--accent)]/10 border-2 border-[var(--accent-soft)]/30">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center border border-[var(--border-soft)] bg-[var(--bg-elevated)]">
                 <WeddingIcon className="h-10 w-10" name="letter" />
               </div>
-              <p className="font-display-serif text-2xl text-[var(--accent)] mb-3">
+              <p className="mb-3 font-display-serif text-2xl text-[var(--ink)]">
                 {EVENT_DATA.copy.sections.rsvpSuccessLabel}
               </p>
               <p className="copy-muted text-lg leading-7 max-w-md mx-auto">
@@ -133,7 +127,7 @@ export function RsvpBand() {
           ) : (
             /* ——— Form ——— */
             <>
-              <p className="mb-6 flex flex-wrap items-center justify-center gap-2 text-center text-sm leading-6 text-[var(--text-secondary)]">
+              <p className="mb-6 flex flex-wrap items-center gap-2 text-sm leading-6 text-[var(--muted)]">
                 <WeddingIcon
                   className="h-4 w-4 text-[var(--accent-soft)]"
                   name="calendar"
@@ -211,7 +205,7 @@ export function RsvpBand() {
               <fieldset className="space-y-1.5">
                 <label htmlFor="rsvp-guest-name" className="flex items-center gap-2">
                   <WeddingIcon className="h-4 w-4" name="person" />
-                  <span className="font-medium font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-soft)]">
+                  <span className="text-sm font-medium text-[var(--ink)]">
                     {EVENT_DATA.rsvp.labels.guestName}
                   </span>
                 </label>
@@ -227,10 +221,10 @@ export function RsvpBand() {
                   placeholder={EVENT_DATA.rsvp.placeholders.guestName}
                   aria-invalid={Boolean(fieldErrors.guestName)}
                   aria-describedby={fieldErrors.guestName ? "rsvp-guest-name-error" : undefined}
-                  className="focus-ring-accent w-full rounded-xl border border-[var(--border-soft)] bg-[var(--bg)] px-4 py-3.5 text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-soft)]/40"
+                  className="focus-ring-accent w-full border border-[var(--border-soft)] bg-[var(--paper)] px-4 py-3.5 text-[var(--ink)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
                 />
                 {fieldErrors.guestName ? (
-                  <p id="rsvp-guest-name-error" className="text-sm leading-6 text-red-100">
+                  <p id="rsvp-guest-name-error" className="text-sm leading-6 text-red-800">
                     {fieldErrors.guestName}
                   </p>
                 ) : null}
@@ -243,7 +237,7 @@ export function RsvpBand() {
               >
                 <legend id="rsvp-attendance-status" className="flex items-center gap-2">
                   <WeddingIcon className="h-4 w-4" name="chat" />
-                  <span className="font-medium font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-soft)]">
+                  <span className="text-sm font-medium text-[var(--ink)]">
                     {EVENT_DATA.rsvp.labels.attendanceStatus}
                   </span>
                 </legend>
@@ -251,10 +245,10 @@ export function RsvpBand() {
                   {(Object.entries(EVENT_DATA.rsvp.attendanceStatuses) as [AttendanceStatus, string][]).map(([value, label]) => (
                     <label
                       key={value}
-                      className={`focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--accent)] flex min-h-[44px] cursor-pointer flex-row items-center justify-start gap-3 rounded-xl border px-4 py-3 text-sm transition-all duration-300 sm:flex-col sm:items-center sm:justify-center sm:gap-1 sm:px-3 sm:text-xs ${
+                      className={`focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--accent)] flex min-h-11 cursor-pointer items-center gap-3 border px-4 py-3 text-sm transition-colors sm:flex-col sm:justify-center sm:gap-1 sm:px-3 sm:text-xs ${
                         formState.attendanceStatus === value
-                          ? "border-[var(--accent-soft)] bg-[var(--accent)]/10 text-[var(--accent)] ring-1 ring-[var(--accent-soft)]/70"
-                          : "border-[var(--border-soft)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-soft)]/80"
+                          ? "border-[var(--accent)] bg-[var(--bg-elevated)] text-[var(--ink)]"
+                          : "border-[var(--border-soft)] text-[var(--muted)] hover:border-[var(--accent)]"
                       }`}
                     >
                       <input
@@ -290,7 +284,7 @@ export function RsvpBand() {
                   ))}
                 </div>
                 {fieldErrors.attendanceStatus ? (
-                  <p id="rsvp-attendance-error" className="text-sm leading-6 text-red-100">
+                  <p id="rsvp-attendance-error" className="text-sm leading-6 text-red-800">
                     {fieldErrors.attendanceStatus}
                   </p>
                 ) : null}
@@ -300,7 +294,7 @@ export function RsvpBand() {
               <fieldset className="space-y-1.5">
                 <label htmlFor="rsvp-attendee-count" className="flex items-center gap-2">
                   <WeddingIcon className="h-4 w-4" name="person" />
-                  <span className="font-medium font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-soft)]">
+                  <span className="text-sm font-medium text-[var(--ink)]">
                     {EVENT_DATA.rsvp.labels.attendeeCount}
                   </span>
                 </label>
@@ -312,9 +306,9 @@ export function RsvpBand() {
                   onChange={(event) => updateFormField("attendeeCount", event.target.value)}
                   aria-invalid={Boolean(fieldErrors.attendeeCount)}
                   aria-describedby={fieldErrors.attendeeCount ? "rsvp-attendee-count-error" : undefined}
-                  className="focus-ring-accent w-full appearance-none rounded-xl border border-[var(--border-soft)] bg-[var(--bg)] px-4 py-3.5 text-[var(--text-primary)] outline-none transition disabled:cursor-not-allowed disabled:opacity-40"
+                  className="focus-ring-accent w-full appearance-none border border-[var(--border-soft)] bg-[var(--paper)] px-4 py-3.5 text-[var(--ink)] outline-none transition disabled:cursor-not-allowed disabled:opacity-40"
                   style={{
-                    backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23d4a574' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
+                    backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2365744f' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                     backgroundPosition: `right 1rem center`,
                     backgroundRepeat: `no-repeat`,
                     backgroundSize: `1.25rem`,
@@ -338,7 +332,7 @@ export function RsvpBand() {
                   )}
                 </select>
                 {fieldErrors.attendeeCount ? (
-                  <p id="rsvp-attendee-count-error" className="text-sm leading-6 text-red-100">
+                  <p id="rsvp-attendee-count-error" className="text-sm leading-6 text-red-800">
                     {fieldErrors.attendeeCount}
                   </p>
                 ) : null}
@@ -348,7 +342,7 @@ export function RsvpBand() {
               <fieldset className="space-y-1.5">
                 <label htmlFor="rsvp-message" className="flex items-center gap-2">
                   <WeddingIcon className="h-4 w-4" name="gift" />
-                  <span className="font-medium font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-soft)]">
+                  <span className="text-sm font-medium text-[var(--ink)]">
                     {EVENT_DATA.rsvp.labels.guestMessage}
                   </span>
                 </label>
@@ -361,17 +355,17 @@ export function RsvpBand() {
                   placeholder={EVENT_DATA.rsvp.placeholders.guestMessage}
                   aria-invalid={Boolean(fieldErrors.guestMessage)}
                   aria-describedby={fieldErrors.guestMessage ? "rsvp-message-error" : undefined}
-                  className="focus-ring-accent min-h-28 w-full resize-y rounded-xl border border-[var(--border-soft)] bg-[var(--bg)] px-4 py-3.5 text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent-soft)]/40"
+                  className="focus-ring-accent min-h-28 w-full resize-y border border-[var(--border-soft)] bg-[var(--paper)] px-4 py-3.5 text-[var(--ink)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
                 />
                 {fieldErrors.guestMessage ? (
-                  <p id="rsvp-message-error" className="text-sm leading-6 text-red-100">
+                  <p id="rsvp-message-error" className="text-sm leading-6 text-red-800">
                     {fieldErrors.guestMessage}
                   </p>
                 ) : null}
                 <div className="flex justify-end">
                   <span aria-live="polite" className={`font-mono text-xs font-medium tracking-wider ${
                     msgLength > maxMsgLength * 0.9
-                      ? "text-red-400"
+                      ? "text-red-800"
                       : "text-[var(--text-secondary)]"
                   }`}>
                     {msgLength}/{maxMsgLength} ký tự
@@ -381,7 +375,7 @@ export function RsvpBand() {
 
               {/* Error */}
               {error ? (
-                <p id="rsvp-submit-error" role="alert" aria-live="assertive" className="rounded-xl border border-red-300/30 bg-red-950/30 px-4 py-3 text-sm leading-6 text-red-100">
+                <p id="rsvp-submit-error" role="alert" aria-live="assertive" className="border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-900">
                   {error}
                 </p>
               ) : null}
@@ -389,7 +383,7 @@ export function RsvpBand() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="group w-full rounded-full border border-[var(--accent-soft)] bg-gradient-to-r from-[var(--accent-soft)] to-[var(--accent)] px-8 py-4 font-display-serif text-lg tracking-[0.15em] text-[var(--bg)] shadow-[0_18px_50px_rgba(212,165,116,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_rgba(244,228,193,0.26)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="focus-ring-accent min-h-12 w-full bg-[var(--ink)] px-6 py-3 font-sans text-sm font-semibold text-[var(--paper)] transition-colors hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? (
                   <span className="flex items-center justify-center gap-2">
@@ -413,10 +407,10 @@ export function RsvpBand() {
               href={calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-soft)] transition hover:text-[var(--accent)]"
+              className="focus-ring-accent inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--ink)] underline underline-offset-4 decoration-[var(--accent)]"
             >
               <WeddingIcon className="h-4 w-4" name="calendar" />
-              <span className="underline decoration-[var(--accent-soft)]/30 underline-offset-4 group-hover:decoration-[var(--accent)]/50">
+              <span>
                 Thêm vào lịch
               </span>
             </a>
