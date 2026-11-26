@@ -2,22 +2,29 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0a0e27;
-  --bg-elevated: #1a2332;
-  --bg-deep: #101728;
-  --surface: rgba(26, 35, 50, 0.72);
-  --surface-strong: rgba(12, 18, 35, 0.84);
-  --accent: #f4e4c1;
-  --accent-soft: #d4a574;
-  --text-primary: #fff8ee;
-  --text-secondary: rgba(255, 248, 238, 0.78);
-  --border-soft: rgba(244, 228, 193, 0.14);
-  --glow-soft: 0 18px 60px rgba(212, 165, 116, 0.18);
-  --shell-gradient-start: rgba(26, 35, 50, 0.72);
-  --shell-gradient-end: rgba(12, 18, 35, 0.78);
-  --hover-glow: 0 22px 60px rgba(212, 165, 116, 0.18);
-  --divider-color: rgba(212, 165, 116, 0.42);
-  --selection-color: rgba(212, 165, 116, 0.26);
+  color-scheme: light;
+  --paper: #f7f8f3;
+  --ink: #26352e;
+  --muted: #58645d;
+  --photo-slot: #d9ded5;
+  --bg: var(--paper);
+  --bg-elevated: #f0f2ec;
+  --bg-deep: #edf0e9;
+  --surface: #ffffff;
+  --surface-strong: #f0f2ec;
+  --accent: #65744f;
+  --accent-soft: #58645d;
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --border-soft: #d3d9d1;
+  --glow-soft: none;
+  --shell-gradient-start: #ffffff;
+  --shell-gradient-end: #f7f8f3;
+  --hover-glow: none;
+  --divider-color: #d3d9d1;
+  --selection-color: rgba(101, 116, 79, 0.2);
+  --font-display-serif: "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body-serif: Arial, Helvetica, sans-serif;
 }
 @theme {
   --font-sans: var(--font-body-serif);
@@ -44,11 +51,6 @@ section[id] {
   scroll-margin-top: 5rem;
 }
 
-.section-shell {
-  border: 1px solid var(--border-soft);
-  background: linear-gradient(180deg, var(--shell-gradient-start), var(--shell-gradient-end));
-  backdrop-filter: blur(18px);
-}
 
 .section-label {
   font-family: var(--font-body-serif);
@@ -58,7 +60,7 @@ section[id] {
 
 .chapter-title {
   font-family: var(--font-display-serif);
-  color: var(--accent);
+  color: var(--ink);
   text-wrap: balance;
 }
 
@@ -67,9 +69,6 @@ section[id] {
   max-width: 65ch;
 }
 
-.font-script {
-  font-family: var(--font-script);
-}
 
 .font-body-serif {
   font-family: var(--font-body-serif);
@@ -107,21 +106,10 @@ section[id] {
   box-shadow: var(--glow-soft);
 }
 
-.glass-blur {
-  backdrop-filter: blur(18px);
-}
 
-.hover-lift {
-  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--hover-glow);
-}
 
 .section-divider {
-  background: linear-gradient(90deg, transparent, var(--divider-color), transparent);
+  background: var(--divider-color);
 }
 
 .focus-ring-accent:focus-visible {

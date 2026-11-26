@@ -158,16 +158,16 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
       id="gallery"
       role="region"
       aria-labelledby="gallery-heading"
-      className="space-y-12 py-8"
+      className="space-y-8 py-6"
     >
-      <div className={`space-y-3 text-center ${isInView ? "animate-fade-up" : "reveal-hidden"}`}>
-        <h2 id="gallery-heading" className="chapter-title text-4xl sm:text-5xl">Khoảnh Khắc</h2>
-        <div className="mx-auto h-px w-24 section-divider" />
+      <div className="space-y-3">
+        <h2 id="gallery-heading" className="chapter-title font-display-serif text-3xl sm:text-4xl">Khoảnh khắc</h2>
+        <div className="h-px w-16 section-divider" />
       </div>
 
       {categories.length > 1 && (
         <div
-          className={`flex flex-wrap justify-center gap-3 ${
+          className={`flex flex-wrap justify-start gap-2 ${
             isInView ? "animate-fade-up stagger-1" : "reveal-hidden"
           }`}
         >
@@ -180,10 +180,10 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
                 setLightboxIndex(null);
                 setIsZoomed(false);
               }}
-              className={`focus-ring-accent min-h-[44px] rounded-full border px-5 py-2 font-mono text-xs uppercase tracking-widest transition-all duration-300 ${
+              className={`focus-ring-accent min-h-11 border px-4 py-2 text-sm transition-colors ${
                 selectedSlug === cat.slug
-                  ? "border-[var(--accent-soft)] bg-[var(--accent)] text-[var(--bg)] shadow-[var(--glow-soft)]"
-                  : "border-[var(--border-soft)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--accent-soft)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent)] bg-[var(--bg-elevated)] text-[var(--ink)]"
+                  : "border-[var(--border-soft)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
               }`}
             >
               {cat.name}
@@ -193,14 +193,12 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
       )}
 
       {total === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border-soft)] bg-[var(--surface)] px-4 py-16 text-center">
-          <p className="font-body-serif text-lg italic text-[var(--text-secondary)]">
-            Hình ảnh sẽ được cập nhật sớm trong thời gian tới.
-          </p>
+        <div className="border-y border-dashed border-[var(--border-soft)] px-4 py-12 text-sm leading-6 text-[var(--muted)]">
+          Hình ảnh sẽ được cập nhật sớm trong thời gian tới.
         </div>
       ) : (
         <div
-          className={`columns-1 gap-6 sm:columns-2 lg:columns-3 ${
+          className={`columns-1 gap-3 sm:columns-2 lg:columns-3 ${
             isInView ? "animate-fade-up stagger-2" : "reveal-hidden"
           }`}
         >
@@ -213,14 +211,14 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
                 type="button"
                 onClick={() => openLightbox(index)}
                 aria-label={`Mở ảnh ${index + 1}: ${alt}`}
-                className={`focus-ring-accent group relative mb-6 block w-full break-inside-avoid cursor-pointer overflow-hidden rounded-xl border border-[var(--border-soft)] bg-[var(--surface-strong)] text-left transition-all duration-300 hover:scale-[1.01] hover:shadow-[var(--glow-soft)] ${aspectClass}`}
+                className={`focus-ring-accent group relative mb-3 block w-full break-inside-avoid cursor-pointer overflow-hidden border border-[var(--border-soft)] bg-[var(--surface-strong)] text-left ${aspectClass}`}
               >
                 <Image
                   src={img.src}
                   alt={alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover"
                   loading="lazy"
                 />
                 <span className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">

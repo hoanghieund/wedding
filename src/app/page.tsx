@@ -10,7 +10,6 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { RsvpBand } from "@/components/sections/RsvpBand";
 import { QuickFactsBand } from "@/components/sections/QuickFactsBand";
 import FloatingControls from "@/components/sections/FloatingControls";
-import EnterInvitationOverlay from "@/components/sections/EnterInvitationOverlay";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { FAQStructuredData } from "@/components/seo/StructuredData";
 import { EVENT_DATA } from "@/lib/constants/event-data";
@@ -82,46 +81,22 @@ export default async function Home() {
         <div id="page-content">
         <HeroSection />
         <QuickFactsBand />
-        <nav
-          aria-label="Lối tắt thông tin"
-          className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-3 px-4 py-6 sm:px-6 lg:px-8"
-        >
-          <a
-            href="#information"
-            className="focus-ring-accent inline-flex min-h-11 items-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] px-5 text-sm text-[var(--accent)] transition hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
-          >
-            Thông tin
-          </a>
-          <a
-            href="#story"
-            className="focus-ring-accent inline-flex min-h-11 items-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] px-5 text-sm text-[var(--accent)] transition hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
-          >
-            Câu chuyện
-          </a>
-          <a
-            href="#rsvp"
-            className="focus-ring-accent inline-flex min-h-11 items-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] px-5 text-sm text-[var(--accent)] transition hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
-          >
-            Xác nhận tham dự
-          </a>
-        </nav>
         <FloatingControls />
 
-        <main id="main-content" className="mx-auto w-full max-w-6xl space-y-20 px-4 py-20 sm:space-y-24 sm:px-6 sm:py-24 lg:space-y-32 lg:px-8 lg:py-32">
-          <section id="information" aria-labelledby="information-heading" className="space-y-12">
-            <div className="space-y-3 text-center">
-              <h2 id="information-heading" className="chapter-title text-4xl sm:text-5xl">
-                Thông Tin Ngày Vui
-              </h2>
-              <div className="mx-auto h-px w-24 section-divider" aria-hidden="true" />
-            </div>
-            <div className="space-y-20 md:space-y-24">
-              <ScheduleSection />
-              <VenueSection groomVenue={EVENT_DATA.venues.groom} brideVenue={EVENT_DATA.venues.bride} />
-              <div className="grid gap-12 lg:grid-cols-2">
-                <TravelSection />
-                <FaqSection />
-              </div>
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-7xl space-y-20 px-5 py-16 sm:space-y-24 sm:px-8 sm:py-20 lg:space-y-28 lg:px-12"
+        >
+          <section
+            id="information"
+            aria-label="Thông tin ngày vui"
+            className="space-y-20 md:space-y-24"
+          >
+            <ScheduleSection />
+            <VenueSection groomVenue={EVENT_DATA.venues.groom} brideVenue={EVENT_DATA.venues.bride} />
+            <div className="grid gap-12 lg:grid-cols-2">
+              <TravelSection />
+              <FaqSection />
             </div>
           </section>
           <LoveStorySection photos={storyPhotos} />
@@ -132,9 +107,8 @@ export default async function Home() {
 
         <RsvpBand />
         <FooterSection />
+        </div>
       </div>
-        <EnterInvitationOverlay />
-     </div>
     </>
   );
 }
