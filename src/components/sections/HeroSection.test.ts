@@ -5,16 +5,16 @@ import { EVENT_DATA } from "@/lib/constants/event-data";
 import HeroSection from "./HeroSection";
 
 describe("HeroSection", () => {
-  it("shows the real invitation and a clearly labeled replaceable photo slot", () => {
+  it("shows the real invitation and an aria-hidden monogram panel", () => {
     const html = renderToStaticMarkup(createElement(HeroSection));
 
-    const photoSlot = html.match(
-      /<div role="img" aria-label="Ảnh cưới thật sẽ được thay sau"[^>]*>[\s\S]*?<\/div>/,
+    const monogramPanel = html.match(
+      /<div aria-hidden="true"[^>]*>[\s\S]*?<\/div>/,
     )?.[0];
-    expect(photoSlot).toContain(
+    expect(monogramPanel).toContain(
       EVENT_DATA.couple.initials.replaceAll("&", "&amp;"),
     );
-    expect(html).toContain("Ảnh cưới thật sẽ được thay sau");
+    expect(html).toContain(EVENT_DATA.copy.hero.invitation);
     expect(html).toContain(EVENT_DATA.couple.groom.name);
     expect(html).toContain(EVENT_DATA.couple.bride.name);
     expect(html).toContain(`dateTime="${EVENT_DATA.event.startTime}"`);
