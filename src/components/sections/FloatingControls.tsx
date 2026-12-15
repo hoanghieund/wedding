@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useMusic } from "@/hooks/useMusic";
 import { EVENT_DATA } from "@/lib/constants/event-data";
+import { isWeddingPast } from "@/lib/formatters/date-format";
 import { WeddingIcon } from "@/components/ui/WeddingIcon";
 
 const controlClassName =
-  "focus-ring-accent flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--border-soft)] bg-[var(--paper)] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--paper)]";
+  "focus-ring-accent flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--border-soft)] bg-[var(--paper)] text-[var(--muted)] transition-[color,background-color,border-color] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--paper)]";
 
 export function shouldHideMobileRail({
   isHeroVisible,
@@ -20,8 +21,13 @@ export function shouldHideMobileRail({
   return (isHeroVisible || isRsvpVisible) && !hasFocusedControl;
 }
 
-export default function FloatingControls() {
+export default function FloatingControls({
+  isEventPast = false,
+}: {
+  isEventPast?: boolean;
+}) {
   const { playing, toggle } = useMusic();
+  const [clientPast, setClientPast] = useState(isEventPast);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
   const [isLogisticsVisible, setIsLogisticsVisible] = useState(false);
   const [isRsvpVisible, setIsRsvpVisible] = useState(false);
@@ -30,9 +36,16 @@ export default function FloatingControls() {
   const quickLinksTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      if (isWeddingPast()) {
+        setClientPast(true);
+      }
+    });
     const heroSection = document.getElementById("hero");
     const rsvpSection = document.getElementById("rsvp");
-    if (!heroSection || !rsvpSection) return;
+    if (!heroSection || !rsvpSection) {
+      return () => window.cancelAnimationFrame(frameId);
+    }
 
     const scheduleSection = document.getElementById("schedule");
     const venueSection = document.getElementById("venue");
@@ -57,7 +70,10 @@ export default function FloatingControls() {
     observer.observe(rsvpSection);
     if (scheduleSection) observer.observe(scheduleSection);
     if (venueSection) observer.observe(venueSection);
-    return () => observer.disconnect();
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      observer.disconnect();
+    };
   }, []);
 
   const hideControls = shouldHideMobileRail({
@@ -77,11 +93,7 @@ export default function FloatingControls() {
           setHasFocusedControl(false);
         }
       }}
-      className={`fixed ${
-        isLogisticsVisible
-          ? "top-[calc(1.5rem+env(safe-area-inset-top,0px))] bottom-auto"
-          : "bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]"
-      } left-[max(1rem,env(safe-area-inset-left,0px))] right-[calc(1.5rem+env(safe-area-inset-right,0px))] z-50 flex flex-wrap justify-end gap-3 transition-opacity lg:top-auto lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] lg:left-auto lg:flex-col ${
+      className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-[calc(0.75rem+env(safe-area-inset-right,0px))] z-50 flex w-fit max-w-[calc(100vw-1.5rem)] items-center justify-end gap-1 border border-[var(--border-soft)] bg-[var(--paper)] p-1 transition-opacity lg:top-auto lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] lg:right-[calc(1.5rem+env(safe-area-inset-right,0px))] lg:flex-col lg:items-end lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0 ${
         hideControls
           ? "invisible pointer-events-none opacity-0 lg:visible lg:pointer-events-auto lg:opacity-100"
           : ""
@@ -89,7 +101,7 @@ export default function FloatingControls() {
     >
       <button
         onClick={toggle}
-        className={`${controlClassName} ${isLogisticsVisible ? "hidden lg:flex" : ""}`}
+        className={controlClassName}
         aria-label={playing ? "Tắt nhạc" : "Bật nhạc"}
         title={playing ? "Tắt nhạc" : "Bật nhạc"}
       >
@@ -103,35 +115,37 @@ export default function FloatingControls() {
           </svg>
         )}
       </button>
-      <a
-        href="#rsvp"
-        onClick={() => {
-          window.requestAnimationFrame(() => {
-            document.getElementById("rsvp-guest-name")?.focus();
-          });
-        }}
-        className={
-          isLogisticsVisible
-            ? "focus-ring-accent flex h-11 w-auto cursor-pointer items-center justify-center gap-2 border border-[var(--border-soft)] bg-[var(--ink)] px-3 text-[var(--paper)] transition-colors hover:border-[var(--accent-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--paper)] lg:w-11 lg:bg-[var(--paper)] lg:px-0 lg:text-[var(--muted)] lg:hover:border-[var(--accent)] lg:hover:bg-[var(--accent)] lg:hover:text-[var(--paper)]"
-            : controlClassName
-        }
-        aria-label="Xác nhận tham dự"
-        title="Xác nhận tham dự"
-      >
-        <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-        </svg>
-        <span className={isLogisticsVisible ? "text-sm font-semibold lg:hidden" : "sr-only"}>
-          Xác nhận tham dự
-        </span>
-      </a>
-      <a href="#gift" className={`${controlClassName} ${isLogisticsVisible ? "hidden lg:flex" : ""}`} aria-label={EVENT_DATA.copy.sections.giftTitle} title={EVENT_DATA.copy.sections.giftTitle}>
+      {!clientPast ? (
+        <a
+          href="#rsvp"
+          onClick={() => {
+            window.requestAnimationFrame(() => {
+              document.getElementById("rsvp-guest-name")?.focus();
+            });
+          }}
+          className={
+            isLogisticsVisible
+              ? "focus-ring-accent flex h-11 w-auto cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap border border-[var(--border-soft)] bg-[var(--ink)] px-2.5 text-[var(--paper)] transition-[color,background-color,border-color] hover:border-[var(--accent-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--paper)] lg:w-11 lg:bg-[var(--paper)] lg:px-0 lg:text-[var(--muted)] lg:hover:border-[var(--accent)] lg:hover:bg-[var(--accent)] lg:hover:text-[var(--paper)]"
+              : controlClassName
+          }
+          aria-label="Xác nhận tham dự"
+          title="Xác nhận tham dự"
+        >
+          <svg aria-hidden="true" className="h-4 w-4 shrink-0 lg:h-5 lg:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+          </svg>
+          <span className={isLogisticsVisible ? "text-xs font-semibold sm:text-sm lg:hidden" : "sr-only"}>
+            Xác nhận tham dự
+          </span>
+        </a>
+      ) : null}
+      <a href="#gift" className={controlClassName} aria-label={EVENT_DATA.copy.sections.giftTitle} title={EVENT_DATA.copy.sections.giftTitle}>
         <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1014.625 7.5H12m0-2.625A2.625 2.625 0 119.375 7.5H12m0-2.625A2.625 2.625 0 119.375 7.5H12m3.75 0h6.375a1.5 1.5 0 010 3H22.5m-16.125 0H4.125a1.5 1.5 0 010-3h1.5m6.375 0v9m0-9H12m-2.625 0h5.25" />
         </svg>
       </a>
       <div
-        className={`relative ${isLogisticsVisible ? "hidden lg:block" : ""}`}
+        className="relative"
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
             setIsQuickLinksOpen(false);
@@ -160,11 +174,9 @@ export default function FloatingControls() {
         <nav
           id="floating-quick-links"
           aria-label="Lối tắt thông tin"
-          className={`absolute right-0 min-w-52 flex-col gap-1 border border-[var(--border-soft)] bg-[var(--paper)] p-2 ${
-            isLogisticsVisible
-              ? "top-full mt-3 lg:bottom-full lg:top-auto lg:mb-3 lg:mt-0"
-              : "bottom-full mb-3"
-          } ${isQuickLinksOpen ? "flex" : "hidden"}`}
+          className={`absolute bottom-full right-0 mb-3 min-w-52 flex-col gap-1 border border-[var(--border-soft)] bg-[var(--paper)] p-2 ${
+            isQuickLinksOpen ? "flex" : "hidden"
+          }`}
         >
           <a
             href="#schedule"

@@ -7,7 +7,6 @@ export type WeddingIconName =
   | "car"
   | "flower"
   | "wine"
-  | "sparkles"
   | "plane"
   | "letter"
   | "map"
@@ -97,12 +96,6 @@ function renderIcon(name: WeddingIconName): ReactElement {
         <>
           <path d="M7 4h10l-1 5a4 4 0 0 1-8 0L7 4ZM12 13v7M9 20h6" />
           <path d="M8 8h8" />
-        </>
-      );
-    case "sparkles":
-      return (
-        <>
-          <path d="m12 3 1.2 4.8L18 9l-4.8 1.2L12 15l-1.2-4.8L6 9l4.8-1.2L12 3ZM19 14l.6 2.4L22 17l-2.4.6L19 20l-.6-2.4L16 17l2.4-.6L19 14ZM5 14l.4 1.6L7 16l-1.6.4L5 18l-.4-1.6L3 16l1.6-.4L5 14Z" />
         </>
       );
     case "plane":

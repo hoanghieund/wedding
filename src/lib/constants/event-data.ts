@@ -52,6 +52,21 @@ const RSVP_DEADLINE_ISO_VALUE = toIsoWithWeddingTimezone(
 );
 const VALID_FROM_ISO = toIsoWithWeddingTimezone(EVENT_TIMES.validFromAt);
 
+function formatEventDateTime(isoString: string) {
+  return new Intl.DateTimeFormat("vi-VN", {
+    timeZone: WEDDING_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date(isoString));
+}
+
+const EVENT_START_DISPLAY = formatEventDateTime(EVENT_START_ISO);
+const RSVP_DEADLINE_DISPLAY = formatEventDateTime(RSVP_DEADLINE_ISO_VALUE);
+
 export const EVENT_DATA = {
   site: {
     baseUrl: SITE_BASE_URL,
@@ -62,11 +77,11 @@ export const EVENT_DATA = {
     siteName: `Đám cưới ${COUPLE_INFO.combinedName}`,
     description:
       "Trân trọng kính mời quý vị tham dự lễ thành hôn. Xem chi tiết, lịch trình, địa điểm và xác nhận tham dự.",
-    shareDescription: `Xem chi tiết lễ thành hôn của ${COUPLE_INFO.combinedName} – ngày ${EVENT_TIMES.startAt}, Ninh Bình.`,
+    shareDescription: `Xem chi tiết lễ thành hôn của ${COUPLE_INFO.combinedName} – ${EVENT_START_DISPLAY}, Ninh Bình.`,
     keywords: ["đám cưới", "thiệp mời", "Hoàng Hiếu", "Kim Liên", "Ninh Bình"],
     ogImage: {
-      url: "/opengraph-image.png",
-      absoluteUrl: `${SITE_BASE_URL}/opengraph-image.png`,
+      url: "/opengraph-image",
+      absoluteUrl: `${SITE_BASE_URL}/opengraph-image`,
       width: 1200,
       height: 630,
       alt: `Thiệp mời đám cưới ${COUPLE_INFO.combinedName}`,
@@ -302,7 +317,7 @@ export const EVENT_DATA = {
     },
     {
       question: "Hạn xác nhận tham dự là khi nào?",
-      answer: `Kính mong quý vị xác nhận tham dự trước ngày ${EVENT_TIMES.rsvpDeadlineAt} để gia đình chúng tôi có thể chuẩn bị chu đáo.`,
+      answer: `Kính mong quý vị xác nhận tham dự trước ${RSVP_DEADLINE_DISPLAY} để gia đình chúng tôi có thể chuẩn bị chu đáo.`,
     },
   ] satisfies FAQItem[],
   travel: [

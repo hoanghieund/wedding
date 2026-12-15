@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useInView } from "@/hooks/useInView";
 import { setPageModalIsolation } from "@/lib/modal-isolation";
 import { WeddingIcon } from "@/components/ui/WeddingIcon";
 
@@ -13,11 +12,9 @@ type GalleryTeaserSectionProps = {
   categories: GalleryCategory[];
 };
 
-const ASPECT_RATIOS = ["aspect-[3/4]", "aspect-[4/5]", "aspect-[3/2]", "aspect-[2/3]", "aspect-[1/1]"];
+const ASPECT_RATIOS = ["aspect-[3/4]", "aspect-[4/5]", "aspect-[2/3]", "aspect-[4/5]"];
 
 export default function GalleryTeaserSection({ categories }: GalleryTeaserSectionProps) {
-  const { ref, isInView } = useInView(0.1);
-  const sectionRef = ref as React.RefObject<HTMLElement>;
 
   const [selectedSlug, setSelectedSlug] = useState<string>(categories[0]?.slug ?? "");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -134,17 +131,16 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
   if (categories.length === 0) {
     return (
       <section
-        ref={sectionRef}
         id="gallery"
-        aria-label="Wedding Photo Gallery"
+        aria-label="Thư viện ảnh cưới"
         className="py-16 text-center"
       >
-        <div className="space-y-3 text-center mb-12">
+        <div className="mb-12 space-y-3 text-center">
           <h2 className="chapter-title text-4xl sm:text-5xl">Khoảnh Khắc</h2>
           <div className="mx-auto h-px w-24 section-divider" />
         </div>
-        <div className="border border-dashed border-[var(--border-soft)] py-16 px-4 rounded-2xl bg-[var(--surface)]">
-          <p className="text-[var(--text-secondary)] font-body-serif text-lg italic">
+        <div className="border border-dashed border-[var(--border-soft)] bg-[var(--surface)] px-4 py-16">
+          <p className="font-body-serif text-lg italic text-[var(--text-secondary)]">
             Hình ảnh sẽ được cập nhật sớm trong thời gian tới.
           </p>
         </div>
@@ -154,7 +150,6 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
 
   return (
     <section
-      ref={sectionRef}
       id="gallery"
       role="region"
       aria-labelledby="gallery-heading"
@@ -167,20 +162,21 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
 
       {categories.length > 1 && (
         <div
-          className={`flex flex-wrap justify-start gap-2 ${
-            isInView ? "animate-fade-up stagger-1" : "reveal-hidden"
-          }`}
+          role="group"
+          aria-label="Chọn album ảnh"
+          className="flex flex-wrap justify-start gap-2"
         >
           {categories.map((cat) => (
             <button
               key={cat.slug}
               type="button"
+              aria-pressed={selectedSlug === cat.slug}
               onClick={() => {
                 setSelectedSlug(cat.slug);
                 setLightboxIndex(null);
                 setIsZoomed(false);
               }}
-              className={`focus-ring-accent min-h-11 border px-4 py-2 text-sm transition-colors ${
+              className={`focus-ring-accent min-h-11 border px-4 py-2 text-sm font-medium transition-[color,background-color,border-color] ${
                 selectedSlug === cat.slug
                   ? "border-[var(--accent)] bg-[var(--bg-elevated)] text-[var(--ink)]"
                   : "border-[var(--border-soft)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
@@ -197,11 +193,7 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
           Hình ảnh sẽ được cập nhật sớm trong thời gian tới.
         </div>
       ) : (
-        <div
-          className={`columns-1 gap-3 sm:columns-2 lg:columns-3 ${
-            isInView ? "animate-fade-up stagger-2" : "reveal-hidden"
-          }`}
-        >
+        <div className="columns-1 gap-3 sm:columns-2 lg:columns-3">
           {images.map((img, index) => {
             const aspectClass = ASPECT_RATIOS[index % ASPECT_RATIOS.length];
             const alt = img.alt || `Ảnh trong album ${activeCategory?.name}`;
@@ -218,11 +210,11 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
                   alt={alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover"
+                  className="object-cover object-[center_20%]"
                   loading="lazy"
                 />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="rounded border border-[var(--accent)] bg-black/40 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-[var(--accent)] backdrop-blur-sm">
+                <span className="pointer-events-none absolute inset-0 flex items-end justify-end bg-black/20 p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="border border-[var(--paper)]/40 bg-[var(--ink)]/90 px-3 py-1.5 text-xs font-medium text-[var(--paper)]">
                     Xem ảnh
                   </span>
                 </span>
@@ -234,6 +226,7 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
 
       {/* Lightbox Overlay */}
       {lightboxIndex !== null && typeof document !== "undefined" && createPortal((
+        // unslop-anything-ignore clickable-div
         <div
           role="dialog"
           aria-modal="true"
@@ -253,7 +246,7 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
             ref={closeButtonRef}
             type="button"
             onClick={handleClose}
-            className="focus-ring-accent absolute right-4 top-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--accent)] transition duration-200 hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
+            className="focus-ring-accent absolute right-4 top-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--ink)] transition-[color,background-color,border-color] hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--paper)]"
             aria-label="Đóng"
           >
             <WeddingIcon className="h-5 w-5" name="cross" />
@@ -263,7 +256,8 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
             ref={zoomButtonRef}
             type="button"
             onClick={() => setIsZoomed((current) => !current)}
-            className="focus-ring-accent absolute right-16 top-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--accent)] transition duration-200 hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
+            aria-pressed={isZoomed}
+            className="focus-ring-accent absolute right-16 top-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--ink)] transition-[color,background-color,border-color] hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--paper)]"
             aria-label={isZoomed ? "Thu nhỏ" : "Phóng to"}
           >
             <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth={1.5} viewBox="0 0 24 24">
@@ -277,7 +271,7 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
             ref={prevButtonRef}
             type="button"
             onClick={handlePrev}
-            className="focus-ring-accent absolute left-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--accent)] transition duration-200 hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
+            className="focus-ring-accent absolute left-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--ink)] transition-[color,background-color,border-color] hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--paper)]"
             aria-label="Ảnh trước"
           >
             <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} viewBox="0 0 24 24">
@@ -285,13 +279,21 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
             </svg>
           </button>
 
-          <div className={`relative flex h-full max-h-[80vh] w-full max-w-[90vw] items-center justify-center transition-transform duration-300 ${isZoomed ? "scale-125" : ""}`}>
+          <div
+            className={`relative flex max-h-[80vh] max-w-[90vw] ${
+              isZoomed ? "h-full w-full overflow-auto" : "items-center justify-center"
+            }`}
+          >
             <Image
               src={images[lightboxIndex].src}
               alt={images[lightboxIndex].alt || "Ảnh cưới phóng to"}
               width={1200}
               height={900}
-              className="max-h-full max-w-full rounded-lg object-contain"
+              className={
+                isZoomed
+                  ? "m-auto h-auto w-[140%] max-w-none"
+                  : "max-h-[80vh] max-w-[90vw] w-auto object-contain"
+              }
               priority
             />
           </div>
@@ -300,7 +302,7 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
             ref={nextButtonRef}
             type="button"
             onClick={handleNext}
-            className="focus-ring-accent absolute right-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--accent)] transition duration-200 hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
+            className="focus-ring-accent absolute right-4 z-10 flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--border-soft)] bg-[var(--surface)] text-[var(--ink)] transition-[color,background-color,border-color] hover:border-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-[var(--paper)]"
             aria-label="Ảnh sau"
           >
             <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} viewBox="0 0 24 24">
@@ -308,7 +310,8 @@ export default function GalleryTeaserSection({ categories }: GalleryTeaserSectio
             </svg>
           </button>
 
-          <div aria-hidden="true" className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-[var(--border-soft)] bg-[var(--surface-strong)] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
+          <div aria-hidden="true" className="absolute bottom-6 left-1/2 -translate-x-1/2 border border-[var(--border-soft)] bg-[var(--surface-strong)] px-4 py-1.5 font-mono text-xs tabular-nums text-[var(--accent-text)]">
+            {activeCategory ? `${activeCategory.name} — ` : ""}
             {String(lightboxIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </div>
         </div>

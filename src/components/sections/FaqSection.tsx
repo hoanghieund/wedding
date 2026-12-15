@@ -8,7 +8,7 @@ export function FaqSection() {
 
   return (
     <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-8">
-      <div className="mb-6 border-b border-[var(--border-soft)] pb-5 sm:mb-8">
+      <div className="border-b border-[var(--border-soft)] pb-5">
         <p className="text-sm font-medium text-[var(--accent)]">Hỏi đáp</p>
         <h2
           id="faq-heading"
@@ -19,11 +19,11 @@ export function FaqSection() {
       </div>
 
       {EVENT_DATA.faq.length === 0 ? (
-        <p className="border-y border-dashed border-[var(--border-soft)] py-8 text-sm leading-6 text-[var(--muted)]">
+        <p className="border-b border-dashed border-[var(--border-soft)] py-8 text-sm leading-6 text-[var(--muted)]">
           Câu hỏi thường gặp sẽ được cập nhật sớm.
         </p>
       ) : (
-        <div className="divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
+        <div className="divide-y divide-[var(--border-soft)] border-b border-[var(--border-soft)]">
           {EVENT_DATA.faq.map((faq, index) => {
             const questionId = `faq-question-${index}`;
             const answerId = `faq-answer-${index}`;

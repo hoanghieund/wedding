@@ -13,9 +13,11 @@ import FloatingControls from "@/components/sections/FloatingControls";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { FAQStructuredData } from "@/components/seo/StructuredData";
 import { EVENT_DATA } from "@/lib/constants/event-data";
+import { isWeddingPast } from "@/lib/formatters/date-format";
 import { getGalleryData } from "@/lib/gallery-data";
 
 export default async function Home() {
+  const eventPast = isWeddingPast();
   const eventStructuredData = {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -79,9 +81,9 @@ export default async function Home() {
       <FAQStructuredData />
       <div className="relative min-h-screen">
         <div id="page-content">
-        <HeroSection />
-        <QuickFactsBand />
-        <FloatingControls />
+        <HeroSection isEventPast={eventPast} />
+        <QuickFactsBand isEventPast={eventPast} />
+        <FloatingControls isEventPast={eventPast} />
 
         <main
           id="main-content"
@@ -105,7 +107,7 @@ export default async function Home() {
           <GiftSection />
         </main>
 
-        <RsvpBand />
+        <RsvpBand isEventPast={eventPast} />
         <FooterSection />
         </div>
       </div>

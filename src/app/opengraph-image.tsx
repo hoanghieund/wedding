@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { EVENT_DATA } from "@/lib/constants/event-data";
-import { formatDateTime } from "@/lib/formatters/date-format";
+import { formatDateTime, isWeddingPast } from "@/lib/formatters/date-format";
 
 export const runtime = "edge";
 
@@ -16,83 +16,130 @@ export default async function Image() {
     (
       <div
         style={{
-          background:
-            "radial-gradient(circle at 75% 20%, rgba(212, 165, 116, 0.16), transparent 38%), linear-gradient(135deg, #0a0e27 0%, #101728 58%, #1a2332 100%)",
+          background: "#f7f8f3",
           height: "100%",
           width: "100%",
           display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: "Georgia, serif",
-          color: "#fff8ee",
+          flexDirection: "row",
+          color: "#26352e",
+          fontFamily: "Arial, Helvetica, sans-serif",
         }}
       >
         <div
           style={{
+            flex: 1,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
+            justifyContent: "space-between",
+            padding: "52px 56px",
+            borderRight: "1px solid #d3d9d1",
           }}
         >
-          <p
+          <div
             style={{
-              fontSize: 18,
-              color: "#d4a574",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              marginBottom: 16,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderBottom: "1px solid #d3d9d1",
+              paddingBottom: 16,
+              fontSize: 20,
+              color: "#5c6b47",
             }}
           >
-            {EVENT_DATA.event.title}
-          </p>
-          <h1
+            <span>{EVENT_DATA.copy.hero.invitation}</span>
+            <span>{EVENT_DATA.event.title}</span>
+          </div>
+
+          <div
             style={{
-              fontSize: 72,
-              fontWeight: 700,
-              color: "#f4e4c1",
-              letterSpacing: "-0.02em",
-              marginBottom: 24,
+              display: "flex",
+              flexDirection: "column",
+              gap: 16,
             }}
           >
-            {EVENT_DATA.couple.combinedName}
-          </h1>
-          <p
+            <h1
+              style={{
+                margin: 0,
+                fontSize: 64,
+                fontWeight: 700,
+                color: "#26352e",
+                letterSpacing: "-0.03em",
+                lineHeight: 1.05,
+              }}
+            >
+              {EVENT_DATA.couple.groom.name} &amp; {EVENT_DATA.couple.bride.name}
+            </h1>
+            <p
+              style={{
+                margin: 0,
+                fontSize: 22,
+                color: "#58645d",
+                lineHeight: 1.45,
+              }}
+            >
+              {EVENT_DATA.event.description}
+            </p>
+          </div>
+
+          <div
             style={{
-              fontSize: 24,
-              color: "#fff8ee",
-              marginBottom: 48,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderTop: "1px solid #d3d9d1",
+              paddingTop: 20,
+              fontSize: 20,
+              color: "#26352e",
             }}
           >
-            {EVENT_DATA.event.description}
-          </p>
-          <p
-            style={{
-              fontSize: 16,
-              color: "#fff8ee",
-            }}
-          >
-            {formatDateTime(EVENT_DATA.event.startTime)} · {EVENT_DATA.venues.groom.addressLocality}
-          </p>
+            <span>
+              {formatDateTime(EVENT_DATA.event.startTime)} · {EVENT_DATA.venues.groom.addressLocality}
+            </span>
+            <span
+              style={{
+                background: "#26352e",
+                color: "#f7f8f3",
+                padding: "10px 20px",
+                fontSize: 18,
+                fontWeight: 600,
+              }}
+            >
+              {isWeddingPast() ? EVENT_DATA.event.title : EVENT_DATA.rsvp.labels.submit}
+            </span>
+          </div>
         </div>
+
         <div
           style={{
-            position: "absolute",
-            bottom: 60,
+            width: 380,
+            background: "#d9ded5",
             display: "flex",
-            gap: 8,
             alignItems: "center",
+            justifyContent: "center",
+            padding: 36,
           }}
         >
-          <p
+          <div
             style={{
-              fontSize: 14,
-              color: "#d4a574",
+              display: "flex",
+              alignItems: "center",
+              width: "100%",
+              gap: 18,
             }}
           >
-            {EVENT_DATA.rsvp.labels.submit} · Chi tiết
-          </p>
+            <div style={{ height: 1, flex: 1, background: "#58645d" }} />
+            <span
+              style={{
+                fontSize: 72,
+                fontWeight: 600,
+                color: "#26352e",
+                letterSpacing: "-0.04em",
+              }}
+            >
+              {EVENT_DATA.couple.initials}
+            </span>
+            <div style={{ height: 1, flex: 1, background: "#58645d" }} />
+          </div>
         </div>
       </div>
     ),

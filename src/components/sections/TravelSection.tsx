@@ -25,7 +25,7 @@ export function TravelSection() {
       aria-labelledby="travel-heading"
       className="scroll-mt-8"
     >
-      <div className="mb-6 border-b border-[var(--border-soft)] pb-5 sm:mb-8">
+      <div className="border-b border-[var(--border-soft)] pb-5">
         <p className="text-sm font-medium text-[var(--accent)]">Thông tin thêm</p>
         <h2
           id="travel-heading"
@@ -36,11 +36,11 @@ export function TravelSection() {
       </div>
 
       {EVENT_DATA.travel.length === 0 ? (
-        <p className="border-y border-dashed border-[var(--border-soft)] py-8 text-sm leading-6 text-[var(--muted)]">
+        <p className="border-b border-dashed border-[var(--border-soft)] py-8 text-sm leading-6 text-[var(--muted)]">
           Thông tin di chuyển sẽ được cập nhật sớm.
         </p>
       ) : (
-        <ul className="divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
+        <ul className="divide-y divide-[var(--border-soft)] border-b border-[var(--border-soft)]">
           {EVENT_DATA.travel.map((item) => (
             <li key={item.title} className="py-5">
               <div className="flex items-start gap-3">

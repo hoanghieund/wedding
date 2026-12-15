@@ -3,7 +3,7 @@ import { EVENT_DATA } from "@/lib/constants/event-data";
 export default function WeddingPartySection() {
   return (
     <section id="party" aria-labelledby="party-heading" className="scroll-mt-8">
-      <div className="mb-8 max-w-2xl border-b border-[var(--border-soft)] pb-5 sm:mb-10">
+      <div className="max-w-2xl border-b border-[var(--border-soft)] pb-5">
         <p className="text-sm font-medium text-[var(--accent)]">Người thân yêu</p>
         <h2
           id="party-heading"
@@ -18,7 +18,7 @@ export default function WeddingPartySection() {
 
       <ul className="grid gap-x-8 md:grid-cols-3">
         {EVENT_DATA.weddingParty.map((member) => (
-          <li key={member.name} className="border-t border-[var(--border-soft)] py-5 sm:py-6">
+          <li key={member.name} className="border-b border-[var(--border-soft)] py-5 sm:py-6">
             <p className="text-xs font-semibold tracking-wide text-[var(--accent)]">
               {member.role}
             </p>

@@ -13,18 +13,17 @@
   --surface: #ffffff;
   --surface-strong: #f0f2ec;
   --accent: #65744f;
+  --accent-text: #5c6b47;
   --accent-soft: #58645d;
   --text-primary: var(--ink);
   --text-secondary: var(--muted);
   --border-soft: #d3d9d1;
-  --glow-soft: none;
-  --shell-gradient-start: #ffffff;
-  --shell-gradient-end: #f7f8f3;
-  --hover-glow: none;
   --divider-color: #d3d9d1;
   --selection-color: rgba(101, 116, 79, 0.2);
   --font-display-serif: "Palatino Linotype", Palatino, Georgia, serif;
   --font-body-serif: Arial, Helvetica, sans-serif;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
 }
 @theme {
   --font-sans: var(--font-body-serif);
@@ -52,12 +51,6 @@ section[id] {
 }
 
 
-.section-label {
-  font-family: var(--font-body-serif);
-  font-size: 0.875rem;
-  color: var(--accent-soft);
-}
-
 .chapter-title {
   font-family: var(--font-display-serif);
   color: var(--ink);
@@ -69,7 +62,6 @@ section[id] {
   max-width: 65ch;
 }
 
-
 .font-body-serif {
   font-family: var(--font-body-serif);
 }
@@ -77,36 +69,6 @@ section[id] {
 .font-display-serif {
   font-family: var(--font-display-serif);
 }
-
-.text-accent {
-  color: var(--accent);
-}
-
-.text-accent-soft {
-  color: var(--accent-soft);
-}
-
-.text-primary-soft {
-  color: var(--text-secondary);
-}
-
-.border-soft {
-  border-color: var(--border-soft);
-}
-
-.bg-surface {
-  background: var(--surface);
-}
-
-.bg-surface-strong {
-  background: var(--surface-strong);
-}
-
-.shadow-glow-soft {
-  box-shadow: var(--glow-soft);
-}
-
-
 
 .section-divider {
   background: var(--divider-color);
@@ -117,11 +79,7 @@ section[id] {
   outline-offset: 3px;
 }
 
-.selection-accent::selection {
-  background: var(--selection-color);
-}
-
-.selection-accent::-moz-selection {
+::selection {
   background: var(--selection-color);
 }
 /* Narrow landscape: ensure hero content has breathing room */
@@ -245,10 +203,5 @@ section[id] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .reveal-hidden {
-    opacity: 1;
-    transform: none;
   }
 }

@@ -14,7 +14,7 @@ interface VenueSectionProps {
 
 function VenueCard({ venue }: { venue: VenueInfo }) {
   return (
-    <article className="flex min-w-0 flex-col border-t border-[var(--border-soft)] py-6 sm:py-8">
+    <article className="flex min-w-0 flex-col border-b border-[var(--border-soft)] py-6 sm:py-8">
       <p className="text-sm font-medium text-[var(--accent)]">{venue.timeLabel}</p>
       <h3 className="mt-2 font-display-serif text-2xl font-medium leading-snug text-[var(--ink)] sm:text-3xl">
         {venue.venueName}
@@ -33,6 +33,7 @@ function VenueCard({ venue }: { venue: VenueInfo }) {
         href={venue.mapUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={`Mở ${venue.venueName} trên Google Maps`}
         className="focus-ring-accent mt-4 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[var(--ink)] underline underline-offset-4 decoration-[var(--accent)]"
       >
         Mở địa điểm trên Google Maps
@@ -50,7 +51,7 @@ export function VenueSection({ groomVenue, brideVenue }: VenueSectionProps) {
       aria-labelledby="venue-heading"
       className="scroll-mt-8"
     >
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-soft)] pb-5 sm:mb-8">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-soft)] pb-5">
         <div>
           <p className="text-sm font-medium text-[var(--accent)]">Địa điểm</p>
           <h2

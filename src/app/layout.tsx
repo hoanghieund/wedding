@@ -65,7 +65,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[var(--bg)] font-sans text-[var(--text-primary)]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:inset-x-0 focus:top-0 focus:z-[9999] focus:block focus:w-auto focus:bg-[var(--accent)] focus:px-6 focus:py-3 focus:text-center focus:text-sm focus:text-[var(--bg)]"
+          className="focus-ring-accent sr-only focus:not-sr-only focus:fixed focus:inset-x-0 focus:top-0 focus:z-[9999] focus:block focus:w-auto focus:bg-[var(--ink)] focus:px-6 focus:py-3 focus:text-center focus:text-sm focus:font-semibold focus:text-[var(--paper)]"
         >
           Chuyển đến nội dung chính
         </a>

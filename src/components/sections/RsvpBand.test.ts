@@ -19,10 +19,18 @@ describe("RsvpBand", () => {
     expect(getFirstInvalidField({})).toBeUndefined();
   });
 
-  it("renders the RSVP deadline beside the form", () => {
-    const html = renderToStaticMarkup(createElement(RsvpBand));
+  it("renders the RSVP deadline beside the form before the event", () => {
+    const html = renderToStaticMarkup(createElement(RsvpBand, { isEventPast: false }));
 
     expect(html).toContain(EVENT_DATA.copy.quickFacts.rsvpDeadlineLabel);
     expect(html).toContain(formatDateTime(EVENT_DATA.rsvp.deadline));
+    expect(html).toContain(EVENT_DATA.rsvp.labels.submit);
+  });
+
+  it("hides the RSVP form once the wedding date has passed", () => {
+    const html = renderToStaticMarkup(createElement(RsvpBand, { isEventPast: true }));
+
+    expect(html).toContain("Lễ thành hôn đã cử hành");
+    expect(html).not.toContain("<form");
   });
 });

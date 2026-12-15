@@ -3,7 +3,7 @@ import { EVENT_DATA } from "@/lib/constants/event-data";
 import { WeddingIcon, type WeddingIconName } from "@/components/ui/WeddingIcon";
 
 const MILESTONE_ICONS: Record<string, WeddingIconName> = {
-  FIRST_SPARK: "sparkles",
+  FIRST_SPARK: "flower",
   THE_DEPARTURE: "plane",
   LONG_DISTANCE: "letter",
   REUNION_TRIPS: "map",
@@ -24,7 +24,7 @@ export default function LoveStorySection({ photos }: LoveStorySectionProps) {
 
   return (
     <section id="story" aria-labelledby="story-heading" className="scroll-mt-8">
-      <div className="mb-8 border-b border-[var(--border-soft)] pb-5 sm:mb-10">
+      <div className="border-b border-[var(--border-soft)] pb-5">
         <p className="text-sm font-medium text-[var(--accent)]">Chúng mình</p>
         <h2
           id="story-heading"
@@ -34,7 +34,7 @@ export default function LoveStorySection({ photos }: LoveStorySectionProps) {
         </h2>
       </div>
 
-      <ol className="divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
+      <ol className="divide-y divide-[var(--border-soft)] border-b border-[var(--border-soft)]">
         {timeline.map((milestone, index) => {
           const photo =
             milestone.code === "THE_DEPARTURE"
@@ -62,7 +62,7 @@ export default function LoveStorySection({ photos }: LoveStorySectionProps) {
                     <WeddingIcon
                       aria-hidden="true"
                       className="h-4 w-4 text-[var(--accent)]"
-                      name={MILESTONE_ICONS[milestone.code] ?? "sparkles"}
+                      name={MILESTONE_ICONS[milestone.code] ?? "flower"}
                     />
                     {milestone.label}
                   </p>

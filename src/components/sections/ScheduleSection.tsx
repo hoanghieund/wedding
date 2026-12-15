@@ -7,7 +7,7 @@ export default function ScheduleSection() {
       aria-labelledby="schedule-heading"
       className="scroll-mt-8"
     >
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-soft)] pb-5 sm:mb-10">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-soft)] pb-5">
         <div>
           <p className="text-sm font-medium text-[var(--accent)]">Trong ngày</p>
           <h2
@@ -20,7 +20,7 @@ export default function ScheduleSection() {
         <p className="text-sm text-[var(--muted)]">{EVENT_DATA.event.title}</p>
       </div>
 
-      <ol className="divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
+      <ol className="divide-y divide-[var(--border-soft)] border-b border-[var(--border-soft)]">
         {EVENT_DATA.schedule.map((item) => (
           <li
             key={`${item.time}-${item.title}`}

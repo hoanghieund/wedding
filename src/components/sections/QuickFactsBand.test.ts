@@ -33,4 +33,10 @@ describe("QuickFactsBand", () => {
     expect(dateLabelIndex).toBeLessThan(venueIndex);
   });
 
+  it("replaces the RSVP deadline with event status once the wedding has passed", () => {
+    const html = renderToStaticMarkup(createElement(QuickFactsBand, { isEventPast: true }));
+
+    expect(html).toContain("Đã cử hành");
+    expect(html).not.toContain(EVENT_DATA.copy.quickFacts.rsvpDeadlineLabel);
+  });
 });

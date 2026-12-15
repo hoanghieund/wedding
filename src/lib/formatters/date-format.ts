@@ -15,4 +15,8 @@ export function formatDateTime(isoStringOrDate: string | Date): string {
   return new Intl.DateTimeFormat("vi-VN", DATE_TIME_FORMAT_OPTIONS).format(date);
 }
 
+export function isWeddingPast(now = Date.now()): boolean {
+  return now >= new Date(EVENT_DATA.event.startTime).getTime();
+}
+
 

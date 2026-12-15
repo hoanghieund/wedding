@@ -1,0 +1,632 @@
+{
+  "version": 1,
+  "targets": [
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/app/api/rsvp/route.ts",
+      "file": "src/app/api/rsvp/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/globals.css",
+      "file": "src/app/globals.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/layout.tsx",
+      "file": "src/app/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#main-content",
+      "line": 67,
+      "file": "src/app/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/opengraph-image.tsx",
+      "file": "src/app/opengraph-image.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/page.tsx",
+      "file": "src/app/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "page-content",
+      "line": 81,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "main-content",
+      "line": 87,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "information",
+      "line": 91,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/robots.ts",
+      "file": "src/app/robots.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/sitemap.ts",
+      "file": "src/app/sitemap.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/FaqSection.tsx",
+      "file": "src/components/sections/FaqSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpenIndex",
+      "line": 38,
+      "file": "src/components/sections/FaqSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "faq",
+      "line": 10,
+      "file": "src/components/sections/FaqSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "faq-heading",
+      "line": 14,
+      "file": "src/components/sections/FaqSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/FloatingControls.tsx",
+      "file": "src/components/sections/FloatingControls.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#rsvp",
+      "line": 107,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#gift",
+      "line": 128,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#schedule",
+      "line": 170,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#venue",
+      "line": 177,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocusCapture setHasFocusedControl",
+      "line": 74,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlurCapture if",
+      "line": 75,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggle",
+      "line": 91,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick window.requestAnimationFrame",
+      "line": 108,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlurCapture if",
+      "line": 135,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown if",
+      "line": 140,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsQuickLinksOpen",
+      "line": 156,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsQuickLinksOpen",
+      "line": 172,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsQuickLinksOpen",
+      "line": 179,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "floating-quick-links",
+      "line": 161,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "bg-music",
+      "line": 185,
+      "file": "src/components/sections/FloatingControls.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/FooterSection.tsx",
+      "file": "src/components/sections/FooterSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#hero",
+      "line": 26,
+      "file": "src/components/sections/FooterSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/GalleryTeaserSection.tsx",
+      "file": "src/components/sections/GalleryTeaserSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedSlug",
+      "line": 178,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openLightbox",
+      "line": 212,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick if",
+      "line": 242,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleClose",
+      "line": 255,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsZoomed",
+      "line": 265,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handlePrev",
+      "line": 279,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleNext",
+      "line": 302,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "gallery",
+      "line": 138,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "gallery",
+      "line": 158,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "gallery-heading",
+      "line": 164,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "gallery-lightbox-title",
+      "line": 248,
+      "file": "src/components/sections/GalleryTeaserSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/GiftSection.tsx",
+      "file": "src/components/sections/GiftSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick copyAccountNumber",
+      "line": 85,
+      "file": "src/components/sections/GiftSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "gift",
+      "line": 38,
+      "file": "src/components/sections/GiftSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "gift-heading",
+      "line": 42,
+      "file": "src/components/sections/GiftSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/HeroSection.tsx",
+      "file": "src/components/sections/HeroSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#hero",
+      "line": 19,
+      "file": "src/components/sections/HeroSection.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#schedule",
+      "line": 26,
+      "file": "src/components/sections/HeroSection.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#venue",
+      "line": 27,
+      "file": "src/components/sections/HeroSection.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#rsvp",
+      "line": 28,
+      "file": "src/components/sections/HeroSection.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#rsvp",
+      "line": 54,
+      "file": "src/components/sections/HeroSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "hero",
+      "line": 16,
+      "file": "src/components/sections/HeroSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "hero-heading",
+      "line": 42,
+      "file": "src/components/sections/HeroSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/LoveStorySection.tsx",
+      "file": "src/components/sections/LoveStorySection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "story",
+      "line": 26,
+      "file": "src/components/sections/LoveStorySection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "story-heading",
+      "line": 30,
+      "file": "src/components/sections/LoveStorySection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/QuickFactsBand.tsx",
+      "file": "src/components/sections/QuickFactsBand.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/RsvpBand.tsx",
+      "file": "src/components/sections/RsvpBand.tsx",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "attendanceStatus",
+      "line": 254,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit event.preventDefault",
+      "line": 146,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateFormField",
+      "line": 200,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateFormField",
+      "line": 220,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormState",
+      "line": 266,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateFormField",
+      "line": 306,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateFormField",
+      "line": 354,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp",
+      "line": 88,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-heading",
+      "line": 102,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-guest-name",
+      "line": 213,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-guest-name-error",
+      "line": 227,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-attendance-status",
+      "line": 238,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-attendance-error",
+      "line": 287,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-attendee-count",
+      "line": 302,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-attendee-count-error",
+      "line": 335,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-message",
+      "line": 350,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-message-error",
+      "line": 361,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rsvp-submit-error",
+      "line": 378,
+      "file": "src/components/sections/RsvpBand.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/ScheduleSection.tsx",
+      "file": "src/components/sections/ScheduleSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "schedule",
+      "line": 6,
+      "file": "src/components/sections/ScheduleSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "schedule-heading",
+      "line": 14,
+      "file": "src/components/sections/ScheduleSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/TravelSection.tsx",
+      "file": "src/components/sections/TravelSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "travel",
+      "line": 24,
+      "file": "src/components/sections/TravelSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "travel-heading",
+      "line": 31,
+      "file": "src/components/sections/TravelSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/VenueSection.tsx",
+      "file": "src/components/sections/VenueSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "venue",
+      "line": 49,
+      "file": "src/components/sections/VenueSection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "venue-heading",
+      "line": 57,
+      "file": "src/components/sections/VenueSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/WeddingPartySection.tsx",
+      "file": "src/components/sections/WeddingPartySection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "party",
+      "line": 5,
+      "file": "src/components/sections/WeddingPartySection.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "party-heading",
+      "line": 9,
+      "file": "src/components/sections/WeddingPartySection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/seo/StructuredData.tsx",
+      "file": "src/components/seo/StructuredData.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/CountdownTimer.tsx",
+      "file": "src/components/ui/CountdownTimer.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/WeddingIcon.tsx",
+      "file": "src/components/ui/WeddingIcon.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/hooks/useInView.ts",
+      "file": "src/hooks/useInView.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/hooks/useMusic.ts",
+      "file": "src/hooks/useMusic.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/constants/event-data.ts",
+      "file": "src/lib/constants/event-data.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/formatters/calendar.ts",
+      "file": "src/lib/formatters/calendar.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/formatters/date-format.ts",
+      "file": "src/lib/formatters/date-format.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/gallery-data.ts",
+      "file": "src/lib/gallery-data.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/google-sheets.ts",
+      "file": "src/lib/google-sheets.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/modal-isolation.ts",
+      "file": "src/lib/modal-isolation.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/rsvp.ts",
+      "file": "src/lib/rsvp.ts",
+      "line": 1
+    }
+  ]
+}

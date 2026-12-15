@@ -36,7 +36,7 @@ export default function GiftSection() {
 
   return (
     <section id="gift" aria-labelledby="gift-heading" className="scroll-mt-8">
-      <div className="mb-8 max-w-2xl border-b border-[var(--border-soft)] pb-5 sm:mb-10">
+      <div className="max-w-2xl border-b border-[var(--border-soft)] pb-5">
         <p className="text-sm font-medium text-[var(--accent)]">Nếu bạn muốn gửi lời chúc</p>
         <h2
           id="gift-heading"
@@ -57,7 +57,7 @@ export default function GiftSection() {
           return (
             <article
               key={account.title}
-              className="border-t border-[var(--border-soft)] py-6 sm:py-8"
+              className="border-b border-[var(--border-soft)] py-6 sm:py-8"
             >
               <p className="flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
                 <WeddingIcon className="h-5 w-5" name={isGroom ? "groom" : "bride"} />
